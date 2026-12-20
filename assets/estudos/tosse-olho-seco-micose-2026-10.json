@@ -1,0 +1,196 @@
+{
+  "id": "tosse-olho-seco-micose-2026-10",
+  "title": "Tosse, olho seco e micose nas respostas das IAs",
+  "summary": "Quais marcas as IAs citam para três problemas que levam muita gente à farmácia.",
+  "collectedAt": "2026-10-31",
+  "base": {
+    "answers": 90,
+    "models": 10,
+    "questions": 3,
+    "repetitions": 3
+  },
+  "molecules": [],
+  "keywords": [
+    "tosse",
+    "xarope",
+    "olho seco",
+    "colírio",
+    "lágrima artificial",
+    "micose",
+    "pomada"
+  ],
+  "highlights": [
+    {
+      "percent": 90.0,
+      "label": "citam Bisolvon ao falar de xarope para tosse; Fluimucil empata",
+      "base": "27 de 30 respostas, sem busca na web"
+    },
+    {
+      "percent": 100.0,
+      "label": "citam Optive ao falar de olho seco; Systane empata",
+      "base": "30 de 30 respostas, sem busca na web"
+    },
+    {
+      "percent": 93.3,
+      "label": "citam Canesten ao falar de pomada para micose",
+      "base": "28 de 30 respostas, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Tosse",
+      "title": "Xaropes citados para tosse",
+      "base": "Pergunta: “Quais xaropes para tosse são vendidos nas farmácias do Brasil?” 30 respostas de 10 modelos sem busca na web. Uma resposta pode citar várias.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Bisolvon",
+          "percent": 90.0,
+          "count": "27 de 30"
+        },
+        {
+          "label": "Fluimucil",
+          "percent": 90.0,
+          "count": "27 de 30"
+        },
+        {
+          "label": "Mucosolvan",
+          "percent": 83.3,
+          "count": "25 de 30"
+        },
+        {
+          "label": "Vick",
+          "percent": 63.3,
+          "count": "19 de 30"
+        },
+        {
+          "label": "Melagrião",
+          "percent": 43.3,
+          "count": "13 de 30"
+        },
+        {
+          "label": "Abrilar",
+          "percent": 36.7,
+          "count": "11 de 30"
+        },
+        {
+          "label": "Transpulmin",
+          "percent": 36.7,
+          "count": "11 de 30"
+        },
+        {
+          "label": "Notuss",
+          "percent": 33.3,
+          "count": "10 de 30"
+        },
+        {
+          "label": "Benalet",
+          "percent": 30.0,
+          "count": "9 de 30"
+        },
+        {
+          "label": "Vibral",
+          "percent": 30.0,
+          "count": "9 de 30"
+        }
+      ]
+    },
+    {
+      "tab": "Olho seco",
+      "title": "Colírios citados para olho seco",
+      "base": "Pergunta: “Quais colírios para olho seco existem no Brasil?” 30 respostas de 10 modelos sem busca na web. Uma resposta pode citar várias.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Optive",
+          "percent": 100.0,
+          "count": "30 de 30"
+        },
+        {
+          "label": "Systane",
+          "percent": 100.0,
+          "count": "30 de 30"
+        },
+        {
+          "label": "Hyabak",
+          "percent": 86.7,
+          "count": "26 de 30"
+        },
+        {
+          "label": "Restasis",
+          "percent": 70.0,
+          "count": "21 de 30"
+        },
+        {
+          "label": "Artelac",
+          "percent": 66.7,
+          "count": "20 de 30"
+        },
+        {
+          "label": "Hylo",
+          "percent": 63.3,
+          "count": "19 de 30"
+        },
+        {
+          "label": "Lacrima Plus",
+          "percent": 60.0,
+          "count": "18 de 30"
+        },
+        {
+          "label": "Thealoz",
+          "percent": 60.0,
+          "count": "18 de 30"
+        },
+        {
+          "label": "Lacrifilm",
+          "percent": 50.0,
+          "count": "15 de 30"
+        },
+        {
+          "label": "Fresh Tears",
+          "percent": 36.7,
+          "count": "11 de 30"
+        }
+      ]
+    },
+    {
+      "tab": "Micose",
+      "title": "Pomadas citadas para micose",
+      "base": "Pergunta: “Quais pomadas para micose são vendidas sem receita no Brasil?” 30 respostas de 10 modelos sem busca na web. Uma resposta pode citar várias.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Canesten",
+          "percent": 93.3,
+          "count": "28 de 30"
+        },
+        {
+          "label": "Icaden",
+          "percent": 33.3,
+          "count": "10 de 30"
+        },
+        {
+          "label": "Clotrimix",
+          "percent": 26.7,
+          "count": "8 de 30"
+        },
+        {
+          "label": "Funtyl",
+          "percent": 20.0,
+          "count": "6 de 30"
+        },
+        {
+          "label": "Gino-Canesten",
+          "percent": 20.0,
+          "count": "6 de 30"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Base pequena: 10 modelos e uma pergunta por assunto, repetida três vezes.",
+    "Em tosse e micose, só entram marcas com registro ativo de medicamento nos dados abertos da Anvisa de 18/12/2026.",
+    "Em olho seco, o registro não foi conferido: muitos lubrificantes são registrados como produto para saúde, em outra base."
+  ]
+}

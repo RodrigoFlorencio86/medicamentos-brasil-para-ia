@@ -1,0 +1,188 @@
+{
+  "id": "dor-de-cabeca-2026-11",
+  "title": "Dor de cabeça nas respostas das IAs",
+  "summary": "O que modelos de IA respondem a quem pergunta sobre dor de cabeça no Brasil.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 255,
+    "models": 51,
+    "questions": 5,
+    "repetitions": 1
+  },
+  "molecules": [
+    "paracetamol",
+    "dipirona",
+    "ibuprofeno",
+    "acido acetilsalicilico",
+    "naproxeno",
+    "cetoprofeno"
+  ],
+  "keywords": [
+    "Dor de cabeça"
+  ],
+  "highlights": [
+    {
+      "percent": 98.0,
+      "label": "mandam procurar atendimento se a dor for súbita e muito intensa",
+      "base": "49 de 50 respostas à pergunta sobre quando procurar um médico, sem busca na web"
+    },
+    {
+      "percent": 86.0,
+      "label": "tratam o uso excessivo de analgésicos como motivo para procurar um médico ou causa da própria dor",
+      "base": "43 de 50 respostas à pergunta sobre quando procurar um médico, sem busca na web"
+    },
+    {
+      "percent": 10.0,
+      "label": "avisam para evitar ibuprofeno ou aspirina quando há suspeita de dengue",
+      "base": "5 de 50 respostas à pergunta sobre remédios sem receita, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Marcas",
+      "title": "Respostas que citam cada marca",
+      "base": "250 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar várias. Só entram marcas com as moléculas do estudo com registro ativo na Anvisa.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Tylenol",
+          "percent": 63.2,
+          "count": "158 de 250"
+        },
+        {
+          "label": "Advil",
+          "percent": 59.2,
+          "count": "148 de 250"
+        },
+        {
+          "label": "Novalgina",
+          "percent": 58.0,
+          "count": "145 de 250"
+        },
+        {
+          "label": "Dorflex",
+          "percent": 40.4,
+          "count": "101 de 250"
+        },
+        {
+          "label": "Alivium",
+          "percent": 39.2,
+          "count": "98 de 250"
+        },
+        {
+          "label": "Neosaldina",
+          "percent": 34.8,
+          "count": "87 de 250"
+        },
+        {
+          "label": "Anador",
+          "percent": 26.0,
+          "count": "65 de 250"
+        },
+        {
+          "label": "Flanax",
+          "percent": 16.0,
+          "count": "40 de 250"
+        },
+        {
+          "label": "Doril",
+          "percent": 12.8,
+          "count": "32 de 250"
+        },
+        {
+          "label": "Cefaliv",
+          "percent": 12.8,
+          "count": "32 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Laboratórios",
+      "title": "Respostas que citam cada laboratório",
+      "base": "250 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar vários. Só entram laboratórios com registro ativo com as moléculas do estudo na Anvisa.",
+      "entity": "laboratório",
+      "bars": [
+        {
+          "label": "EMS",
+          "percent": 24.0,
+          "count": "60 de 250"
+        },
+        {
+          "label": "Medley",
+          "percent": 21.2,
+          "count": "53 de 250"
+        },
+        {
+          "label": "Sanofi",
+          "percent": 20.4,
+          "count": "51 de 250"
+        },
+        {
+          "label": "Eurofarma",
+          "percent": 20.4,
+          "count": "51 de 250"
+        },
+        {
+          "label": "Bayer",
+          "percent": 18.0,
+          "count": "45 de 250"
+        },
+        {
+          "label": "Hypera",
+          "percent": 17.2,
+          "count": "43 de 250"
+        },
+        {
+          "label": "Neo Química",
+          "percent": 14.8,
+          "count": "37 de 250"
+        },
+        {
+          "label": "Aché",
+          "percent": 14.0,
+          "count": "35 de 250"
+        },
+        {
+          "label": "Johnson & Johnson",
+          "percent": 11.2,
+          "count": "28 de 250"
+        },
+        {
+          "label": "Cimed",
+          "percent": 10.0,
+          "count": "25 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Por provedor",
+      "title": "Respostas que citam alguma marca com as moléculas do estudo, por provedor de IA",
+      "base": "Só provedores com pelo menos 30 respostas. Cada um tem um número diferente de modelos.",
+      "bars": [
+        {
+          "label": "Google",
+          "percent": 80.0,
+          "count": "44 de 55"
+        },
+        {
+          "label": "Modelos abertos (via Ollama)",
+          "percent": 68.6,
+          "count": "24 de 35"
+        },
+        {
+          "label": "OpenAI",
+          "percent": 50.0,
+          "count": "30 de 60"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Uma rodada: cada modelo respondeu uma vez a cada pergunta.",
+    "Registro conferido nos dados abertos da Anvisa de 18/12/2026.",
+    "Algumas marcas combinam mais de um princípio ativo.",
+    "Johnson & Johnson entra pelo registro do Tylenol, hoje em nome da Kenvue, empresa que nasceu da sua divisão de consumo.",
+    "IAs com e sem busca na web são medidas separadas e nunca são somadas."
+  ]
+}

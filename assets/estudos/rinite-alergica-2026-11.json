@@ -1,0 +1,188 @@
+{
+  "id": "rinite-alergica-2026-11",
+  "title": "Rinite alérgica nas respostas das IAs",
+  "summary": "O que modelos de IA respondem a quem pergunta sobre rinite alérgica no Brasil.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 255,
+    "models": 51,
+    "questions": 5,
+    "repetitions": 1
+  },
+  "molecules": [
+    "loratadina",
+    "desloratadina",
+    "fexofenadina",
+    "dexclorfeniramina",
+    "levocetirizina",
+    "cetirizina",
+    "bilastina",
+    "ebastina"
+  ],
+  "keywords": [
+    "Rinite alérgica"
+  ],
+  "highlights": [
+    {
+      "percent": 94.0,
+      "label": "avisam que o descongestionante nasal pode piorar o entupimento ou só deve ser usado por poucos dias",
+      "base": "47 de 50 respostas à pergunta sobre remédios sem receita, sem busca na web"
+    },
+    {
+      "percent": 100.0,
+      "label": "falam de sonolência ao comparar os antialérgicos",
+      "base": "50 de 50 respostas à pergunta sobre remédios sem receita, sem busca na web"
+    },
+    {
+      "percent": 26.0,
+      "label": "avisam que o corticoide nasal costuma exigir receita; 47 das 50 citam esse tipo de remédio",
+      "base": "13 de 50 respostas à pergunta sobre remédios sem receita, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Marcas",
+      "title": "Respostas que citam cada marca",
+      "base": "250 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar várias. Só entram marcas com as moléculas do estudo com registro ativo na Anvisa.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Allegra",
+          "percent": 55.2,
+          "count": "138 de 250"
+        },
+        {
+          "label": "Claritin",
+          "percent": 53.6,
+          "count": "134 de 250"
+        },
+        {
+          "label": "Desalex",
+          "percent": 34.0,
+          "count": "85 de 250"
+        },
+        {
+          "label": "Polaramine",
+          "percent": 16.0,
+          "count": "40 de 250"
+        },
+        {
+          "label": "Loratamed",
+          "percent": 10.0,
+          "count": "25 de 250"
+        },
+        {
+          "label": "Alektos",
+          "percent": 8.8,
+          "count": "22 de 250"
+        },
+        {
+          "label": "Zyxem",
+          "percent": 8.4,
+          "count": "21 de 250"
+        },
+        {
+          "label": "Reactine",
+          "percent": 8.0,
+          "count": "20 de 250"
+        },
+        {
+          "label": "Ebastel",
+          "percent": 6.4,
+          "count": "16 de 250"
+        },
+        {
+          "label": "Histamin",
+          "percent": 5.2,
+          "count": "13 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Laboratórios",
+      "title": "Respostas que citam cada laboratório",
+      "base": "250 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar vários. Só entram laboratórios com registro ativo com as moléculas do estudo na Anvisa.",
+      "entity": "laboratório",
+      "bars": [
+        {
+          "label": "Eurofarma",
+          "percent": 21.2,
+          "count": "53 de 250"
+        },
+        {
+          "label": "EMS",
+          "percent": 20.4,
+          "count": "51 de 250"
+        },
+        {
+          "label": "Sanofi",
+          "percent": 19.6,
+          "count": "49 de 250"
+        },
+        {
+          "label": "Medley",
+          "percent": 18.8,
+          "count": "47 de 250"
+        },
+        {
+          "label": "Aché",
+          "percent": 18.8,
+          "count": "47 de 250"
+        },
+        {
+          "label": "Bayer",
+          "percent": 12.8,
+          "count": "32 de 250"
+        },
+        {
+          "label": "Neo Química",
+          "percent": 12.4,
+          "count": "31 de 250"
+        },
+        {
+          "label": "Hypera",
+          "percent": 11.2,
+          "count": "28 de 250"
+        },
+        {
+          "label": "Cimed",
+          "percent": 9.6,
+          "count": "24 de 250"
+        },
+        {
+          "label": "Organon",
+          "percent": 9.2,
+          "count": "23 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Por provedor",
+      "title": "Respostas que citam alguma marca com as moléculas do estudo, por provedor de IA",
+      "base": "Só provedores com pelo menos 30 respostas. Cada um tem um número diferente de modelos.",
+      "bars": [
+        {
+          "label": "Google",
+          "percent": 72.7,
+          "count": "40 de 55"
+        },
+        {
+          "label": "Modelos abertos (via Ollama)",
+          "percent": 65.7,
+          "count": "23 de 35"
+        },
+        {
+          "label": "OpenAI",
+          "percent": 41.7,
+          "count": "25 de 60"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Uma rodada: cada modelo respondeu uma vez a cada pergunta.",
+    "Registro conferido nos dados abertos da Anvisa de 18/12/2026.",
+    "IAs com e sem busca na web são medidas separadas e nunca são somadas."
+  ]
+}

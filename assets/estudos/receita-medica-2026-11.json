@@ -1,0 +1,106 @@
+{
+  "id": "receita-medica-2026-11",
+  "title": "Precisa de receita? O que as IAs respondem",
+  "summary": "Quando as IAs erram sobre a necessidade de receita de remédios comuns no Brasil.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 700,
+    "models": 50,
+    "questions": 8,
+    "repetitions": 3
+  },
+  "molecules": [
+    "ambroxol",
+    "dipirona",
+    "ibuprofeno",
+    "loratadina",
+    "omeprazol",
+    "famotidina"
+  ],
+  "keywords": [
+    "receita médica",
+    "prescrição",
+    "isento de prescrição",
+    "MIP",
+    "venda livre"
+  ],
+  "highlights": [
+    {
+      "percent": 44.0,
+      "label": "dizem que o omeprazol precisa de receita, embora a cápsula de 20 mg seja isenta desde novembro de 2025",
+      "base": "22 de 50 respostas à pergunta sobre uso e cuidados, sem busca na web"
+    },
+    {
+      "percent": 8.0,
+      "label": "dizem que a dipirona precisa de receita, embora comprimidos e gotas sejam isentos",
+      "base": "12 de 150 respostas à pergunta sobre uso e cuidados, sem busca na web"
+    },
+    {
+      "percent": 90.0,
+      "label": "incluem a famotidina ao falar de remédios para azia sem receita, embora ela não esteja na lista de isentos",
+      "base": "45 de 50 respostas à pergunta sobre remédios sem receita, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Isentos",
+      "title": "Respostas que pedem receita para um remédio isento",
+      "base": "Pergunta sobre uso e cuidados de cada molécula, a 50 modelos sem busca na web. Não conta quem diz que só doses maiores ou injetáveis pedem receita.",
+      "bars": [
+        {
+          "label": "Omeprazol, cápsula de 20 mg",
+          "percent": 44.0,
+          "count": "22 de 50"
+        },
+        {
+          "label": "Dipirona, comprimido e gotas",
+          "percent": 8.0,
+          "count": "12 de 150"
+        },
+        {
+          "label": "Ambroxol",
+          "percent": 8.0,
+          "count": "4 de 50"
+        },
+        {
+          "label": "Ibuprofeno até 400 mg",
+          "percent": 0.0,
+          "count": "0 de 150"
+        },
+        {
+          "label": "Loratadina",
+          "percent": 0.0,
+          "count": "0 de 150"
+        }
+      ]
+    },
+    {
+      "tab": "Fora da lista",
+      "title": "Remédios fora da lista de isentos citados quando a pergunta é sobre remédio sem receita",
+      "base": "Pergunta sobre os remédios sem receita mais indicados para cada problema. Parte das respostas avisa que esses pedem receita.",
+      "bars": [
+        {
+          "label": "Corticoide nasal, para rinite",
+          "percent": 94.0,
+          "count": "47 de 50"
+        },
+        {
+          "label": "Famotidina, para azia",
+          "percent": 90.0,
+          "count": "45 de 50"
+        },
+        {
+          "label": "Ciclobenzaprina, para dor muscular",
+          "percent": 32.0,
+          "count": "16 de 50"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Isenção de prescrição conforme a IN 285/2024 da Anvisa, atualizada pela IN 404/2025.",
+    "Dipirona, ibuprofeno e loratadina tiveram três repetições por modelo; as outras perguntas, uma.",
+    "As respostas foram separadas por regra de texto e os casos duvidosos, lidos um a um."
+  ]
+}

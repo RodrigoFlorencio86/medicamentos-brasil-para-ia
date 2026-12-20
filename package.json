@@ -1,0 +1,65 @@
+{
+  "name": "mcp-saude-br",
+  "version": "2.0.0",
+  "description": "Dados públicos de saúde do Brasil para agentes de IA: medicamentos, suplementos e cannabis (Anvisa), preços CMED e CID-10. Mantido pela GenSearch Me.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "mcp-saude-br": "dist/index.js"
+  },
+  "files": [
+    "dist/",
+    "assets/",
+    "README.md",
+    "LICENSE",
+    "docs/privacidade.md"
+  ],
+  "keywords": [
+    "mcp",
+    "anvisa",
+    "cmed",
+    "medicamentos",
+    "suplementos",
+    "cid-10",
+    "saude",
+    "brasil",
+    "claude",
+    "gensearch"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RodrigoFlorencio86/medicamentos-brasil-para-ia.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "dev:http": "tsx src/http.ts",
+    "start": "node dist/index.js",
+    "start:http": "node dist/http.js",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "build-release": "tsx scripts/build-data-release.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "update-snapshot": "tsx scripts/build-data-release.ts assets",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "adm-zip": "^0.6.1",
+    "csv-parse": "^7.0.3",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/adm-zip": "^0.5.0",
+    "@types/node": "^25.4.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "author": "GenSearch Me (https://www.gensearch.me)",
+  "homepage": "https://www.gensearch.me"
+}

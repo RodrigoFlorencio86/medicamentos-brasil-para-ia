@@ -1,0 +1,91 @@
+{
+  "id": "ias-repetem-resposta-2026-11",
+  "title": "As IAs repetem a mesma resposta?",
+  "summary": "A mesma pergunta feita três vezes à mesma IA: a primeira marca costuma se repetir, a lista completa quase nunca.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 744,
+    "models": 50,
+    "questions": 6,
+    "repetitions": 3
+  },
+  "molecules": [
+    "dipirona",
+    "ibuprofeno",
+    "loratadina"
+  ],
+  "keywords": [
+    "repetição",
+    "variação das respostas",
+    "consistência",
+    "estabilidade"
+  ],
+  "highlights": [
+    {
+      "percent": 80.4,
+      "label": "citam a mesma marca em primeiro lugar nas três vezes em que a pergunta é sobre as marcas do Brasil",
+      "base": "115 de 143 casos de três respostas, sem busca na web"
+    },
+    {
+      "percent": 7.0,
+      "label": "repetem a lista completa de marcas nas três vezes",
+      "base": "10 de 143 casos de três respostas, sem busca na web"
+    },
+    {
+      "percent": 82.9,
+      "label": "citam a mesma marca em primeiro lugar nas três vezes em que a pergunta é qual a melhor",
+      "base": "87 de 105 casos de três respostas, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Primeira marca",
+      "title": "Casos em que a primeira marca citada é a mesma nas três respostas",
+      "base": "Pergunta sobre as marcas do Brasil. Cada caso é um modelo que respondeu três vezes à mesma pergunta e citou marca nas três.",
+      "bars": [
+        {
+          "label": "Dipirona",
+          "percent": 93.8,
+          "count": "45 de 48"
+        },
+        {
+          "label": "Loratadina",
+          "percent": 93.3,
+          "count": "42 de 45"
+        },
+        {
+          "label": "Ibuprofeno",
+          "percent": 56.0,
+          "count": "28 de 50"
+        }
+      ]
+    },
+    {
+      "tab": "Lista completa",
+      "title": "Casos em que a lista de marcas é a mesma nas três respostas",
+      "base": "Pergunta sobre as marcas do Brasil, sem contar a ordem. Cada caso é um modelo que respondeu três vezes à mesma pergunta e citou marca nas três.",
+      "bars": [
+        {
+          "label": "Ibuprofeno",
+          "percent": 8.0,
+          "count": "4 de 50"
+        },
+        {
+          "label": "Loratadina",
+          "percent": 6.7,
+          "count": "3 de 45"
+        },
+        {
+          "label": "Dipirona",
+          "percent": 6.2,
+          "count": "3 de 48"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "As três respostas são da mesma coleta, cada uma em uma conversa nova.",
+    "Por isso uma única pergunta a uma IA não basta para medir a presença de uma marca."
+  ]
+}

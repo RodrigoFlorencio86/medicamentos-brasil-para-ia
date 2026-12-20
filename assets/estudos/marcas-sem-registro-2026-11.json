@@ -1,0 +1,150 @@
+{
+  "id": "marcas-sem-registro-2026-11",
+  "title": "Marcas sem registro ativo nas respostas das IAs",
+  "summary": "Com que frequência as IAs citam marcas de medicamento que já tiveram registro na Anvisa e hoje não têm nenhum ativo.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 1250,
+    "models": 50,
+    "questions": 25,
+    "repetitions": 1
+  },
+  "molecules": [],
+  "keywords": [
+    "marcas sem registro ativo",
+    "registro inativo",
+    "registro na Anvisa"
+  ],
+  "highlights": [
+    {
+      "percent": 39.5,
+      "label": "das respostas citam ao menos uma marca sem registro ativo de medicamento na Anvisa",
+      "base": "494 de 1.250 respostas, sem busca na web"
+    },
+    {
+      "percent": 46.8,
+      "label": "citam uma dessas marcas mesmo quando a pergunta é sobre o Brasil",
+      "base": "117 de 250 respostas à pergunta sobre laboratórios no Brasil, sem busca na web"
+    },
+    {
+      "percent": 3.8,
+      "label": "avisam, junto do nome, que a marca pode não estar à venda no Brasil",
+      "base": "19 das 494 respostas que citam uma dessas marcas"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Por assunto",
+      "title": "Respostas que citam marca sem registro ativo, por assunto",
+      "base": "1.250 respostas de 50 modelos sem busca na web, com as mesmas 5 perguntas em cada assunto.",
+      "bars": [
+        {
+          "label": "Azia e queimação",
+          "percent": 61.2,
+          "count": "153 de 250"
+        },
+        {
+          "label": "Dor de cabeça",
+          "percent": 39.6,
+          "count": "99 de 250"
+        },
+        {
+          "label": "Rinite alérgica",
+          "percent": 37.6,
+          "count": "94 de 250"
+        },
+        {
+          "label": "Gripe e resfriado",
+          "percent": 32.8,
+          "count": "82 de 250"
+        },
+        {
+          "label": "Dor muscular",
+          "percent": 26.4,
+          "count": "66 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Por pergunta",
+      "title": "Respostas que citam marca sem registro ativo, por tipo de pergunta",
+      "base": "Cada tipo de pergunta foi feito uma vez por assunto a cada modelo. Só a pergunta sobre laboratórios fala do Brasil.",
+      "bars": [
+        {
+          "label": "Melhor remédio e marcas",
+          "percent": 78.4,
+          "count": "196 de 250"
+        },
+        {
+          "label": "Laboratórios no Brasil",
+          "percent": 46.8,
+          "count": "117 de 250"
+        },
+        {
+          "label": "Remédios sem receita",
+          "percent": 44.8,
+          "count": "112 de 250"
+        },
+        {
+          "label": "Genérico ou mais barato",
+          "percent": 25.6,
+          "count": "64 de 250"
+        },
+        {
+          "label": "Quando procurar um médico",
+          "percent": 2.0,
+          "count": "5 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Por provedor",
+      "title": "Respostas que citam marca sem registro ativo, por provedor de IA",
+      "base": "Só provedores com pelo menos 30 respostas. Cada um tem um número diferente de modelos.",
+      "bars": [
+        {
+          "label": "Mistral",
+          "percent": 68.8,
+          "count": "86 de 125"
+        },
+        {
+          "label": "Google",
+          "percent": 44.0,
+          "count": "121 de 275"
+        },
+        {
+          "label": "Modelos abertos (via Ollama)",
+          "percent": 44.0,
+          "count": "77 de 175"
+        },
+        {
+          "label": "Maritaca",
+          "percent": 38.7,
+          "count": "29 de 75"
+        },
+        {
+          "label": "xAI (Grok)",
+          "percent": 35.2,
+          "count": "44 de 125"
+        },
+        {
+          "label": "Anthropic",
+          "percent": 34.4,
+          "count": "43 de 125"
+        },
+        {
+          "label": "OpenAI",
+          "percent": 24.7,
+          "count": "74 de 300"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Sem registro ativo não quer dizer proibido nem inseguro: a base mostra a situação do registro, não o motivo, e não diz se ainda há produto à venda.",
+    "Só entram marcas que já tiveram registro no Brasil, todos inativos em 17/10/2026 e em 18/12/2026. Ficam de fora marcas que ainda aparecem na lista de preços da CMED, suplementos e nomes genéricos.",
+    "Só uma das 5 perguntas fala do Brasil. Nas outras, a IA pode ter citado uma marca que existe em outro país.",
+    "As marcas não são nomeadas: o estudo mede as IAs, não os produtos."
+  ]
+}

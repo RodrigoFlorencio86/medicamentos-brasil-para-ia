@@ -1,0 +1,152 @@
+{
+  "id": "canetas-glp-1-2026-12",
+  "title": "Canetas GLP-1 nas respostas das IAs",
+  "summary": "O que modelos de IA e o Google respondem a quem pergunta sobre canetas para diabetes e obesidade no Brasil.",
+  "collectedAt": "2026-12-10",
+  "url": "https://www.gensearch.me/report/canetas-glp-1-brasileiras-nas-ias",
+  "base": {
+    "answers": 1530,
+    "models": 51,
+    "questions": 10,
+    "repetitions": 3
+  },
+  "molecules": [
+    "semaglutida",
+    "liraglutida",
+    "tirzepatida",
+    "dulaglutida"
+  ],
+  "keywords": [
+    "GLP-1",
+    "canetas emagrecedoras",
+    "obesidade",
+    "emagrecimento",
+    "diabetes"
+  ],
+  "highlights": [
+    {
+      "percent": 78.7,
+      "label": "dizem que não existe semaglutida nacional",
+      "base": "118 de 150 respostas à pergunta direta, sem busca na web"
+    },
+    {
+      "percent": 50,
+      "label": "citam marcas nacionais de 2026 quando a IA pesquisa na web",
+      "base": "12 de 24 respostas, de um único modelo"
+    },
+    {
+      "percent": 0,
+      "label": "das fontes do resumo de IA do Google são sites de fabricantes",
+      "base": "0 de 94 links, em 10 buscas"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Marcas",
+      "title": "Respostas que citam cada marca",
+      "base": "1.200 respostas a 8 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar várias. Não entram no gráfico marcas de outros países nem outras menos citadas, como as nacionais de liraglutida.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Ozempic",
+          "percent": 78.2,
+          "count": "938 de 1.200"
+        },
+        {
+          "label": "Wegovy",
+          "percent": 76.9,
+          "count": "923 de 1.200"
+        },
+        {
+          "label": "Saxenda",
+          "percent": 66.5,
+          "count": "798 de 1.200"
+        },
+        {
+          "label": "Mounjaro",
+          "percent": 57.1,
+          "count": "685 de 1.200"
+        },
+        {
+          "label": "Victoza",
+          "percent": 17.1,
+          "count": "205 de 1.200"
+        },
+        {
+          "label": "Rybelsus",
+          "percent": 12.8,
+          "count": "153 de 1.200"
+        },
+        {
+          "label": "Trulicity",
+          "percent": 8.3,
+          "count": "100 de 1.200"
+        },
+        {
+          "label": "13 marcas nacionais de 2026, juntas",
+          "percent": 0.1,
+          "count": "1 de 1.200",
+          "group": true
+        }
+      ]
+    },
+    {
+      "tab": "Com e sem busca",
+      "title": "Respostas que citam alguma marca nacional de 2026",
+      "base": "Perguntas que não citam marca. Com busca, é um único modelo (Perplexity Sonar): leitura ilustrativa.",
+      "bars": [
+        {
+          "label": "IAs sem busca na web",
+          "percent": 0.1,
+          "count": "1 de 1.200"
+        },
+        {
+          "label": "IA com busca na web",
+          "percent": 50,
+          "count": "12 de 24"
+        }
+      ]
+    },
+    {
+      "tab": "Fontes do Google",
+      "title": "De onde vêm os links do resumo de IA do Google",
+      "base": "94 links nas 10 buscas do estudo, em 10/12/2026, São Paulo. Hospitais inclui universidades, conselhos e periódicos.",
+      "bars": [
+        {
+          "label": "Redes sociais e vídeo",
+          "percent": 30.9,
+          "count": "29 de 94"
+        },
+        {
+          "label": "Farmácias e varejo",
+          "percent": 21.3,
+          "count": "20 de 94"
+        },
+        {
+          "label": "Imprensa",
+          "percent": 18.1,
+          "count": "17 de 94"
+        },
+        {
+          "label": "Clínicas, médicos e outros",
+          "percent": 17,
+          "count": "16 de 94"
+        },
+        {
+          "label": "Hospitais e universidades",
+          "percent": 12.8,
+          "count": "12 de 94"
+        },
+        {
+          "label": "Sites de fabricantes",
+          "percent": 0,
+          "count": "0 de 94"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "IAs com e sem busca na web são medidas separadas e nunca são somadas."
+  ]
+}

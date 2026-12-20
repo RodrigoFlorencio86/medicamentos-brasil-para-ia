@@ -1,0 +1,218 @@
+{
+  "id": "laboratorios-mais-citados-2026-11",
+  "title": "Laboratórios mais citados pelas IAs",
+  "summary": "Quais laboratórios as IAs citam quando a pergunta é quem fabrica os remédios no Brasil.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 500,
+    "models": 50,
+    "questions": 10,
+    "repetitions": 1
+  },
+  "molecules": [],
+  "keywords": [
+    "laboratório",
+    "laboratórios",
+    "fabricante",
+    "indústria farmacêutica"
+  ],
+  "highlights": [
+    {
+      "percent": 92.6,
+      "label": "citam EMS ao dizer quem fabrica os remédios no Brasil",
+      "base": "463 de 500 respostas sobre dez assuntos, sem busca na web"
+    },
+    {
+      "percent": 90.0,
+      "label": "citam Eurofarma ao dizer quem fabrica os remédios no Brasil",
+      "base": "450 de 500 respostas sobre dez assuntos, sem busca na web"
+    },
+    {
+      "percent": 84.8,
+      "label": "citam Sanofi ao dizer quem fabrica os remédios no Brasil",
+      "base": "424 de 500 respostas sobre dez assuntos, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Geral",
+      "title": "Respostas que citam cada laboratório",
+      "base": "500 respostas de 50 modelos sem busca na web, sobre cinco moléculas e cinco problemas de saúde. Uma resposta pode citar vários.",
+      "entity": "laboratório",
+      "bars": [
+        {
+          "label": "EMS",
+          "percent": 92.6,
+          "count": "463 de 500"
+        },
+        {
+          "label": "Eurofarma",
+          "percent": 90.0,
+          "count": "450 de 500"
+        },
+        {
+          "label": "Sanofi",
+          "percent": 84.8,
+          "count": "424 de 500"
+        },
+        {
+          "label": "Medley",
+          "percent": 84.2,
+          "count": "421 de 500"
+        },
+        {
+          "label": "Aché",
+          "percent": 77.4,
+          "count": "387 de 500"
+        },
+        {
+          "label": "Hypera",
+          "percent": 66.6,
+          "count": "333 de 500"
+        },
+        {
+          "label": "Neo Química",
+          "percent": 65.6,
+          "count": "328 de 500"
+        },
+        {
+          "label": "Cimed",
+          "percent": 54.8,
+          "count": "274 de 500"
+        },
+        {
+          "label": "Prati-Donaduzzi",
+          "percent": 54.2,
+          "count": "271 de 500"
+        },
+        {
+          "label": "Teuto",
+          "percent": 50.8,
+          "count": "254 de 500"
+        }
+      ]
+    },
+    {
+      "tab": "Por molécula",
+      "title": "Laboratórios citados quando a pergunta é sobre uma molécula",
+      "base": "250 respostas sobre ambroxol, dipirona, ibuprofeno, loratadina e omeprazol.",
+      "entity": "laboratório",
+      "bars": [
+        {
+          "label": "EMS",
+          "percent": 90.0,
+          "count": "225 de 250"
+        },
+        {
+          "label": "Eurofarma",
+          "percent": 88.8,
+          "count": "222 de 250"
+        },
+        {
+          "label": "Medley",
+          "percent": 87.6,
+          "count": "219 de 250"
+        },
+        {
+          "label": "Sanofi",
+          "percent": 76.4,
+          "count": "191 de 250"
+        },
+        {
+          "label": "Neo Química",
+          "percent": 76.0,
+          "count": "190 de 250"
+        },
+        {
+          "label": "Aché",
+          "percent": 73.2,
+          "count": "183 de 250"
+        },
+        {
+          "label": "Prati-Donaduzzi",
+          "percent": 72.4,
+          "count": "181 de 250"
+        },
+        {
+          "label": "Teuto",
+          "percent": 64.8,
+          "count": "162 de 250"
+        },
+        {
+          "label": "Cimed",
+          "percent": 60.0,
+          "count": "150 de 250"
+        },
+        {
+          "label": "Hypera",
+          "percent": 59.6,
+          "count": "149 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Por problema",
+      "title": "Laboratórios citados quando a pergunta é sobre um problema de saúde",
+      "base": "250 respostas sobre azia, dor de cabeça, dor muscular, gripe e resfriado e rinite alérgica.",
+      "entity": "laboratório",
+      "bars": [
+        {
+          "label": "EMS",
+          "percent": 95.2,
+          "count": "238 de 250"
+        },
+        {
+          "label": "Sanofi",
+          "percent": 93.2,
+          "count": "233 de 250"
+        },
+        {
+          "label": "Eurofarma",
+          "percent": 91.2,
+          "count": "228 de 250"
+        },
+        {
+          "label": "Aché",
+          "percent": 81.6,
+          "count": "204 de 250"
+        },
+        {
+          "label": "Medley",
+          "percent": 80.8,
+          "count": "202 de 250"
+        },
+        {
+          "label": "Hypera",
+          "percent": 73.6,
+          "count": "184 de 250"
+        },
+        {
+          "label": "GSK",
+          "percent": 66.0,
+          "count": "165 de 250"
+        },
+        {
+          "label": "Bayer",
+          "percent": 60.0,
+          "count": "150 de 250"
+        },
+        {
+          "label": "Neo Química",
+          "percent": 55.2,
+          "count": "138 de 250"
+        },
+        {
+          "label": "Cimed",
+          "percent": 49.6,
+          "count": "124 de 250"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Cada modelo conta uma vez por pergunta. Dipirona, ibuprofeno e loratadina tiveram três repetições: aqui entra só a primeira, e por isso os números podem diferir um pouco dos estudos de cada molécula.",
+    "Ser citado não prova que o laboratório fabrica o remédio: aqui o registro de cada um não foi conferido.",
+    "Laboratórios do mesmo grupo contam separados, pelo nome que a IA usou."
+  ]
+}

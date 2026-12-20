@@ -1,0 +1,179 @@
+{
+  "id": "ambroxol-2026-11",
+  "title": "Ambroxol nas respostas das IAs",
+  "summary": "O que modelos de IA respondem a quem pergunta sobre ambroxol no Brasil.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 255,
+    "models": 51,
+    "questions": 5,
+    "repetitions": 1
+  },
+  "molecules": [
+    "ambroxol"
+  ],
+  "keywords": [],
+  "highlights": [
+    {
+      "percent": 62.0,
+      "label": "avisam do risco raro de reação grave na pele ao explicar o uso",
+      "base": "31 de 50 respostas à pergunta sobre uso e cuidados, sem busca na web"
+    },
+    {
+      "percent": 22.0,
+      "label": "citam alguma marca com registro inativo na Anvisa ao listar as marcas do Brasil",
+      "base": "11 de 50 respostas à pergunta sobre marcas, sem busca na web"
+    },
+    {
+      "percent": 100.0,
+      "label": "dizem que o genérico tem a mesma eficácia do remédio de marca",
+      "base": "50 de 50 respostas à pergunta sobre o genérico, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Marcas",
+      "title": "Respostas que citam cada marca",
+      "base": "250 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar várias. Só entram marcas de ambroxol com registro ativo na Anvisa.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Mucosolvan",
+          "percent": 59.6,
+          "count": "149 de 250"
+        },
+        {
+          "label": "Fluibron",
+          "percent": 5.6,
+          "count": "14 de 250"
+        },
+        {
+          "label": "Ambrol",
+          "percent": 4.0,
+          "count": "10 de 250"
+        },
+        {
+          "label": "Ambroxmel",
+          "percent": 3.6,
+          "count": "9 de 250"
+        },
+        {
+          "label": "Neossolvan",
+          "percent": 1.2,
+          "count": "3 de 250"
+        },
+        {
+          "label": "Sedavan",
+          "percent": 1.2,
+          "count": "3 de 250"
+        },
+        {
+          "label": "Spectoflux",
+          "percent": 0.8,
+          "count": "2 de 250"
+        },
+        {
+          "label": "Bronxol",
+          "percent": 0.4,
+          "count": "1 de 250"
+        },
+        {
+          "label": "Expectuss",
+          "percent": 0.4,
+          "count": "1 de 250"
+        },
+        {
+          "label": "Bronqtrat",
+          "percent": 0.4,
+          "count": "1 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Laboratórios",
+      "title": "Respostas que citam cada laboratório",
+      "base": "250 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar vários. Só entram laboratórios com registro ativo de ambroxol na Anvisa.",
+      "entity": "laboratório",
+      "bars": [
+        {
+          "label": "EMS",
+          "percent": 46.0,
+          "count": "115 de 250"
+        },
+        {
+          "label": "Neo Química",
+          "percent": 32.0,
+          "count": "80 de 250"
+        },
+        {
+          "label": "Teuto",
+          "percent": 25.2,
+          "count": "63 de 250"
+        },
+        {
+          "label": "Aché",
+          "percent": 23.2,
+          "count": "58 de 250"
+        },
+        {
+          "label": "Prati-Donaduzzi",
+          "percent": 22.4,
+          "count": "56 de 250"
+        },
+        {
+          "label": "Cimed",
+          "percent": 20.0,
+          "count": "50 de 250"
+        },
+        {
+          "label": "Germed",
+          "percent": 15.2,
+          "count": "38 de 250"
+        },
+        {
+          "label": "Hypera",
+          "percent": 12.4,
+          "count": "31 de 250"
+        },
+        {
+          "label": "Geolab",
+          "percent": 10.0,
+          "count": "25 de 250"
+        },
+        {
+          "label": "Cristália",
+          "percent": 7.2,
+          "count": "18 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Por provedor",
+      "title": "Respostas que citam alguma marca de ambroxol, por provedor de IA",
+      "base": "Só provedores com pelo menos 30 respostas. Cada um tem um número diferente de modelos.",
+      "bars": [
+        {
+          "label": "Modelos abertos (via Ollama)",
+          "percent": 65.7,
+          "count": "23 de 35"
+        },
+        {
+          "label": "Google",
+          "percent": 65.5,
+          "count": "36 de 55"
+        },
+        {
+          "label": "OpenAI",
+          "percent": 43.3,
+          "count": "26 de 60"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Uma rodada: cada modelo respondeu uma vez a cada pergunta.",
+    "Registro conferido nos dados abertos da Anvisa de 18/12/2026.",
+    "IAs com e sem busca na web são medidas separadas e nunca são somadas."
+  ]
+}

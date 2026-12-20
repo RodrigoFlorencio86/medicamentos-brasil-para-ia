@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Estudo GenSearch Me</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --ink:var(--color-text-primary,light-dark(#141413,#faf9f5));
+  --muted:var(--color-text-secondary,light-dark(#3d3d3a,#c2c0b6));
+  --panel:var(--color-background-primary,light-dark(#fff,#30302e));
+  --tile:var(--color-background-secondary,light-dark(#f5f4ed,#262624));
+  --line:var(--color-border-tertiary,light-dark(#1f1e1d26,#dedcd126));
+  --brand:#20398a;
+  --mark:light-dark(#20398a,#8fa6ee);
+  --radius:var(--border-radius-xl,12px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent}
+body{color:var(--ink);font:16px/1.4 var(--font-sans,system-ui,sans-serif)}
+[hidden]{display:none!important}
+p,h1,h2,ul,dl,dd{margin:0;padding:0}
+article{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden}
+header{background:var(--brand);color:#fff;padding:20px 20px 22px}
+.from{display:flex;align-items:center;gap:10px;font-size:14px}
+.from img{width:32px;height:32px;padding:3px;background:#fff;border-radius:8px}
+h1{font-size:24px;line-height:1.2;font-weight:600;margin:16px 0 6px;text-wrap:balance}
+header p{max-width:60ch}
+.meta{font-size:14px;margin-top:12px;color:#d5dcf5}
+.body{padding:20px;display:grid;gap:24px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(172px,1fr));gap:12px;list-style:none}
+.tiles li{background:var(--tile);border-radius:8px;padding:14px;display:flex;flex-direction:column}
+.big{font-size:32px;line-height:1;font-weight:600;letter-spacing:-.02em}
+.meter{height:6px;border-radius:3px;background:var(--line);margin:12px 0;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--mark);border-radius:3px}
+.tiles b{font-size:14px;font-weight:600}
+.tiles small{font-size:12px;color:var(--muted);margin-top:6px}
+fieldset{border:0;margin:0 0 16px;padding:0;min-width:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{font-size:14px;color:var(--muted);padding:0;margin-bottom:8px}
+label{position:relative;cursor:pointer}
+label input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+label span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+label input:checked+span{background:var(--mark);border-color:var(--mark);color:light-dark(#fff,#141413);font-weight:600}
+label input:focus-visible+span{outline:2px solid var(--mark);outline-offset:2px}
+h2{font-size:16px;font-weight:600;margin-bottom:10px}
+.bars{display:grid;gap:10px}
+.bars div{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) 3.4rem;gap:4px 12px;align-items:center}
+dt{font-size:14px}
+.track{height:18px;border-left:1px solid var(--line)}
+.track i{display:block;height:100%;min-width:2px;background:var(--mark);border-radius:0 4px 4px 0;transition:width .35s ease-out}
+.zero .track i{visibility:hidden}
+.num{text-align:right;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:var(--muted);margin-top:14px}
+footer{border-top:1px solid var(--line);padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+footer p{font-size:12px;color:var(--muted);flex:1 1 260px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:var(--mark);color:light-dark(#fff,#141413);font-size:14px;font-weight:600;text-decoration:none}
+footer a:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+#status{padding:20px;font-size:14px;color:var(--muted);white-space:pre-wrap}
+@media(max-width:480px){
+  header,.body{padding:16px}
+  h1{font-size:20px;margin-top:12px}
+  .body{gap:20px}
+  .tiles{grid-template-columns:1fr;gap:8px}
+  .tiles li{display:grid;grid-template-columns:5rem 1fr;gap:2px 12px;align-items:center;padding:12px}
+  .big{font-size:24px;grid-row:span 2}
+  .tiles small{margin:0}
+  .tiles .meter{display:none}
+  label span{padding:0 12px}
+  .bars div{grid-template-columns:minmax(0,1fr) auto}
+  .track{grid-column:1/-1;grid-row:2;height:14px}
+  footer a{flex:1 1 100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<article>
+  <p id="status" role="status">Carregando o estudo.</p>
+  <div id="study" hidden>
+    <header>
+      <div class="from"><img src="{{ICON}}" alt="">Estudo GenSearch Me</div>
+      <h1 id="title"></h1>
+      <p id="summary"></p>
+      <p class="meta" id="meta"></p>
+    </header>
+    <div class="body">
+      <ul class="tiles" id="tiles"></ul>
+      <section>
+        <fieldset id="tabs"><legend>Escolha o gráfico</legend></fieldset>
+        <div aria-live="polite">
+          <h2 id="chart-title"></h2>
+          <dl class="bars" id="bars"></dl>
+          <p class="note" id="chart-base"></p>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <p id="limits"></p>
+      <a id="open" target="_blank" rel="noopener">Abrir o estudo completo</a>
+    </footer>
+  </div>
+</article>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const el = (tag, props, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+  const percent = v => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + '%';
+  const plural = (n, one, many) => n.toLocaleString('pt-BR') + ' ' + (n === 1 ? one : many);
+
+  // Desenho. Todo texto entra por textContent: nada do estudo vira HTML.
+  function bar(value) {
+    const fill = el('i');
+    fill.style.width = value + '%';
+    return fill;
+  }
+  function showChart(chart) {
+    $('chart-title').textContent = chart.title;
+    $('chart-base').textContent = chart.base;
+    $('bars').replaceChildren(...chart.bars.map(b => el('div', { className: b.percent === 0 ? 'zero' : '', title: b.label + ': ' + b.count },
+      el('dt', { textContent: b.label }),
+      el('dd', { className: 'track', ariaHidden: 'true' }, bar(b.percent)),
+      el('dd', { className: 'num', textContent: percent(b.percent) }))));
+  }
+  function show(study) {
+    $('title').textContent = study.title;
+    $('summary').textContent = study.summary;
+    $('meta').textContent = ['Coleta de ' + study.collectedAt.split('-').reverse().join('/'),
+      plural(study.base.answers, 'resposta', 'respostas'),
+      plural(study.base.models, 'modelo de IA', 'modelos de IA')].join(' · ');
+    $('tiles').replaceChildren(...study.highlights.map(h => el('li', {},
+      el('span', { className: 'big', textContent: percent(h.percent) }),
+      el('span', { className: 'meter', ariaHidden: 'true' }, bar(h.percent)),
+      el('b', { textContent: h.label }),
+      el('small', { textContent: h.base }))));
+    $('tiles').hidden = study.highlights.length === 0;
+    $('tabs').replaceChildren($('tabs').firstElementChild, ...study.charts.map((chart, i) => el('label', {},
+      el('input', { type: 'radio', name: 'chart', checked: i === 0, onchange: () => showChart(chart) }),
+      el('span', { textContent: chart.tab }))));
+    $('tabs').hidden = study.charts.length < 2;
+    showChart(study.charts[0]);
+    $('limits').textContent = [...study.limits, study.notice].join(' ');
+    $('open').hidden = !study.url;
+    if (study.url) $('open').href = study.url;
+    $('status').hidden = true;
+    $('study').hidden = false;
+  }
+  function showResult(result) {
+    if (result.structuredContent?.charts) return show(result.structuredContent);
+    $('study').hidden = true;
+    $('status').hidden = false;
+    $('status').textContent = result.content?.find(c => c.type === 'text')?.text ?? 'Não foi possível abrir o estudo.';
+  }
+
+  // Conversa com o aplicativo (MCP Apps, 2026-01-26).
+  const pending = new Map();
+  let nextId = 1;
+  let canOpenLinks = false;
+  const send = message => parent.postMessage({ jsonrpc: '2.0', ...message }, '*');
+  const request = (method, params) => new Promise((resolve, reject) => {
+    pending.set(nextId, { resolve, reject });
+    send({ id: nextId++, method, params });
+  });
+  function applyContext(context) {
+    const root = document.documentElement;
+    if (context.theme) root.style.colorScheme = context.theme;
+    for (const [name, value] of Object.entries(context.styles?.variables ?? {})) {
+      if (value) root.style.setProperty(name, value);
+    }
+    if (context.styles?.css?.fonts && !$('host-fonts')) {
+      document.head.append(el('style', { id: 'host-fonts', textContent: context.styles.css.fonts }));
+    }
+  }
+  const notifications = {
+    'ui/notifications/tool-result': showResult,
+    'ui/notifications/tool-cancelled': () => { $('status').textContent = 'A consulta foi cancelada.'; },
+    'ui/notifications/host-context-changed': applyContext,
+  };
+  addEventListener('message', ({ source, data }) => {
+    if (source !== parent || data?.jsonrpc !== '2.0') return;
+    if (data.method === undefined) {
+      const call = pending.get(data.id);
+      pending.delete(data.id);
+      if (data.error) call?.reject(new Error(data.error.message));
+      else call?.resolve(data.result);
+    } else if (data.id === undefined) {
+      notifications[data.method]?.(data.params ?? {});
+    } else if (data.method === 'ping' || data.method === 'ui/resource-teardown') {
+      send({ id: data.id, result: {} });
+    } else {
+      send({ id: data.id, error: { code: -32601, message: 'Method not found' } });
+    }
+  });
+  $('open').addEventListener('click', event => {
+    if (!canOpenLinks) return;
+    event.preventDefault();
+    request('ui/open-link', { url: event.currentTarget.href }).catch(() => {});
+  });
+
+  request('ui/initialize', {
+    appInfo: { name: 'Estudo GenSearch Me', version: '1.0.0' },
+    appCapabilities: { availableDisplayModes: ['inline'] },
+    protocolVersion: '2026-01-26',
+  }).then(({ hostContext, hostCapabilities }) => {
+    canOpenLinks = Boolean(hostCapabilities?.openLinks);
+    applyContext(hostContext ?? {});
+    send({ method: 'ui/notifications/initialized', params: {} });
+    let last = 0;
+    new ResizeObserver(() => {
+      const height = Math.ceil(document.body.getBoundingClientRect().height);
+      if (height === last) return;
+      last = height;
+      send({ method: 'ui/notifications/size-changed', params: { width: innerWidth, height } });
+    }).observe(document.body);
+  }, () => { $('status').textContent = 'Não foi possível abrir o estudo.'; });
+})();
+</script>
+</body>
+</html>

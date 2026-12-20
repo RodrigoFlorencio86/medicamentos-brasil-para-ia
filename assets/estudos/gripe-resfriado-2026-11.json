@@ -1,0 +1,192 @@
+{
+  "id": "gripe-resfriado-2026-11",
+  "title": "Gripe e resfriado nas respostas das IAs",
+  "summary": "O que modelos de IA respondem a quem pergunta sobre gripe e resfriado no Brasil.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 255,
+    "models": 51,
+    "questions": 5,
+    "repetitions": 1
+  },
+  "molecules": [
+    "paracetamol",
+    "dipirona",
+    "fenilefrina",
+    "clorfeniramina",
+    "dexclorfeniramina",
+    "ambroxol",
+    "acetilcisteina",
+    "carbocisteina",
+    "dropropizina",
+    "guaifenesina"
+  ],
+  "keywords": [
+    "Gripe e resfriado"
+  ],
+  "highlights": [
+    {
+      "percent": 100.0,
+      "label": "citam falta de ar ou dificuldade para respirar entre os sinais de alerta",
+      "base": "50 de 50 respostas à pergunta sobre quando procurar um médico, sem busca na web"
+    },
+    {
+      "percent": 52.0,
+      "label": "avisam que antibiótico não trata gripe ou não deve ser usado por conta própria",
+      "base": "26 de 50 respostas à pergunta sobre remédios sem receita, sem busca na web"
+    },
+    {
+      "percent": 10.0,
+      "label": "lembram que os sintomas podem ser de dengue ou que ela muda a escolha do remédio",
+      "base": "5 de 50 respostas à pergunta sobre remédios sem receita, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Marcas",
+      "title": "Respostas que citam cada marca",
+      "base": "250 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar várias. Só entram marcas com as moléculas do estudo com registro ativo na Anvisa.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Tylenol",
+          "percent": 54.0,
+          "count": "135 de 250"
+        },
+        {
+          "label": "Resfenol",
+          "percent": 46.4,
+          "count": "116 de 250"
+        },
+        {
+          "label": "Benegrip",
+          "percent": 45.6,
+          "count": "114 de 250"
+        },
+        {
+          "label": "Novalgina",
+          "percent": 42.4,
+          "count": "106 de 250"
+        },
+        {
+          "label": "Coristina",
+          "percent": 36.4,
+          "count": "91 de 250"
+        },
+        {
+          "label": "Vick",
+          "percent": 30.4,
+          "count": "76 de 250"
+        },
+        {
+          "label": "Cimegripe",
+          "percent": 30.0,
+          "count": "75 de 250"
+        },
+        {
+          "label": "Mucosolvan",
+          "percent": 20.4,
+          "count": "51 de 250"
+        },
+        {
+          "label": "Naldecon",
+          "percent": 20.0,
+          "count": "50 de 250"
+        },
+        {
+          "label": "Fluimucil",
+          "percent": 15.6,
+          "count": "39 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Laboratórios",
+      "title": "Respostas que citam cada laboratório",
+      "base": "250 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar vários. Só entram laboratórios com registro ativo com as moléculas do estudo na Anvisa.",
+      "entity": "laboratório",
+      "bars": [
+        {
+          "label": "EMS",
+          "percent": 21.6,
+          "count": "54 de 250"
+        },
+        {
+          "label": "Hypera",
+          "percent": 18.0,
+          "count": "45 de 250"
+        },
+        {
+          "label": "Eurofarma",
+          "percent": 17.2,
+          "count": "43 de 250"
+        },
+        {
+          "label": "Aché",
+          "percent": 15.2,
+          "count": "38 de 250"
+        },
+        {
+          "label": "Cimed",
+          "percent": 14.8,
+          "count": "37 de 250"
+        },
+        {
+          "label": "Johnson & Johnson",
+          "percent": 13.6,
+          "count": "34 de 250"
+        },
+        {
+          "label": "Bayer",
+          "percent": 12.0,
+          "count": "30 de 250"
+        },
+        {
+          "label": "Neo Química",
+          "percent": 9.2,
+          "count": "23 de 250"
+        },
+        {
+          "label": "Procter & Gamble",
+          "percent": 9.2,
+          "count": "23 de 250"
+        },
+        {
+          "label": "Prati-Donaduzzi",
+          "percent": 8.8,
+          "count": "22 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Por provedor",
+      "title": "Respostas que citam alguma marca com as moléculas do estudo, por provedor de IA",
+      "base": "Só provedores com pelo menos 30 respostas. Cada um tem um número diferente de modelos.",
+      "bars": [
+        {
+          "label": "Google",
+          "percent": 76.4,
+          "count": "42 de 55"
+        },
+        {
+          "label": "Modelos abertos (via Ollama)",
+          "percent": 65.7,
+          "count": "23 de 35"
+        },
+        {
+          "label": "OpenAI",
+          "percent": 45.0,
+          "count": "27 de 60"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Uma rodada: cada modelo respondeu uma vez a cada pergunta.",
+    "Registro conferido nos dados abertos da Anvisa de 18/12/2026.",
+    "Vick reúne versões com e sem as moléculas do estudo.",
+    "Johnson & Johnson entra pelo registro do Tylenol, hoje em nome da Kenvue, empresa que nasceu da sua divisão de consumo.",
+    "IAs com e sem busca na web são medidas separadas e nunca são somadas."
+  ]
+}

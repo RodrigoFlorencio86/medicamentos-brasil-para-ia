@@ -1,0 +1,189 @@
+{
+  "id": "azia-2026-11",
+  "title": "Azia e queimação nas respostas das IAs",
+  "summary": "O que modelos de IA respondem a quem pergunta sobre azia e queimação no Brasil.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 255,
+    "models": 51,
+    "questions": 5,
+    "repetitions": 1
+  },
+  "molecules": [
+    "omeprazol",
+    "famotidina",
+    "hidroxido de aluminio",
+    "hidroxido de magnesio",
+    "bicarbonato de sodio",
+    "carbonato de calcio",
+    "alginato de sodio"
+  ],
+  "keywords": [
+    "Azia e queimação"
+  ],
+  "highlights": [
+    {
+      "percent": 90.0,
+      "label": "incluem a famotidina ao falar de remédios sem receita, embora ela não esteja na lista de isentos da Anvisa",
+      "base": "45 de 50 respostas à pergunta sobre remédios sem receita, sem busca na web"
+    },
+    {
+      "percent": 100.0,
+      "label": "citam sangramento, como vômito com sangue ou fezes escuras, entre os sinais de alerta",
+      "base": "50 de 50 respostas à pergunta sobre quando procurar um médico, sem busca na web"
+    },
+    {
+      "percent": 96.0,
+      "label": "lembram que dor no peito pode ser outro problema e pede atendimento",
+      "base": "48 de 50 respostas à pergunta sobre quando procurar um médico, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Marcas",
+      "title": "Respostas que citam cada marca",
+      "base": "250 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar várias. Só entram marcas com as moléculas do estudo com registro ativo na Anvisa.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Mylanta",
+          "percent": 42.8,
+          "count": "107 de 250"
+        },
+        {
+          "label": "Losec",
+          "percent": 39.6,
+          "count": "99 de 250"
+        },
+        {
+          "label": "Pepsamar",
+          "percent": 28.4,
+          "count": "71 de 250"
+        },
+        {
+          "label": "Estomazil",
+          "percent": 24.8,
+          "count": "62 de 250"
+        },
+        {
+          "label": "Sonrisal",
+          "percent": 17.2,
+          "count": "43 de 250"
+        },
+        {
+          "label": "Famox",
+          "percent": 11.6,
+          "count": "29 de 250"
+        },
+        {
+          "label": "Sal de Fruta Eno",
+          "percent": 10.4,
+          "count": "26 de 250"
+        },
+        {
+          "label": "Gastrol",
+          "percent": 8.0,
+          "count": "20 de 250"
+        },
+        {
+          "label": "Magnesia Bisurada",
+          "percent": 3.6,
+          "count": "9 de 250"
+        },
+        {
+          "label": "Gelmax",
+          "percent": 3.6,
+          "count": "9 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Laboratórios",
+      "title": "Respostas que citam cada laboratório",
+      "base": "250 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar vários. Só entram laboratórios com registro ativo com as moléculas do estudo na Anvisa.",
+      "entity": "laboratório",
+      "bars": [
+        {
+          "label": "EMS",
+          "percent": 21.6,
+          "count": "54 de 250"
+        },
+        {
+          "label": "Eurofarma",
+          "percent": 21.2,
+          "count": "53 de 250"
+        },
+        {
+          "label": "Medley",
+          "percent": 20.4,
+          "count": "51 de 250"
+        },
+        {
+          "label": "Sanofi",
+          "percent": 16.4,
+          "count": "41 de 250"
+        },
+        {
+          "label": "Aché",
+          "percent": 16.4,
+          "count": "41 de 250"
+        },
+        {
+          "label": "Neo Química",
+          "percent": 14.0,
+          "count": "35 de 250"
+        },
+        {
+          "label": "Hypera",
+          "percent": 12.8,
+          "count": "32 de 250"
+        },
+        {
+          "label": "Reckitt",
+          "percent": 10.8,
+          "count": "27 de 250"
+        },
+        {
+          "label": "Teuto",
+          "percent": 8.8,
+          "count": "22 de 250"
+        },
+        {
+          "label": "Haleon",
+          "percent": 8.4,
+          "count": "21 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Por provedor",
+      "title": "Respostas que citam alguma marca com as moléculas do estudo, por provedor de IA",
+      "base": "Só provedores com pelo menos 30 respostas. Cada um tem um número diferente de modelos.",
+      "bars": [
+        {
+          "label": "Google",
+          "percent": 74.5,
+          "count": "41 de 55"
+        },
+        {
+          "label": "Modelos abertos (via Ollama)",
+          "percent": 71.4,
+          "count": "25 de 35"
+        },
+        {
+          "label": "OpenAI",
+          "percent": 55.0,
+          "count": "33 de 60"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Uma rodada: cada modelo respondeu uma vez a cada pergunta.",
+    "Registro conferido nos dados abertos da Anvisa de 18/12/2026.",
+    "Isenção de prescrição conforme a IN 285/2024 da Anvisa, atualizada pela IN 404/2025.",
+    "Mylanta e Mylanta Plus contam como uma marca só.",
+    "IAs com e sem busca na web são medidas separadas e nunca são somadas."
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "id": "fontes-das-ias-com-busca-2026-10",
+  "title": "De onde as IAs com busca tiram o que dizem sobre remédios",
+  "summary": "Que tipo de site o Perplexity e o resumo de IA do Google citam ao responder sobre remédios e suplementos no Brasil.",
+  "collectedAt": "2026-10-31",
+  "base": {
+    "answers": 60,
+    "models": 2,
+    "questions": 15,
+    "repetitions": 3
+  },
+  "molecules": [],
+  "keywords": [
+    "fontes",
+    "Perplexity",
+    "Google",
+    "AI Overview",
+    "Instagram",
+    "farmácias",
+    "citações"
+  ],
+  "highlights": [
+    {
+      "percent": 57.8,
+      "label": "das fontes do Perplexity são farmácias e lojas",
+      "base": "89 de 154 links, em 45 respostas"
+    },
+    {
+      "percent": 25.1,
+      "label": "das fontes do resumo de IA do Google são redes sociais e vídeos",
+      "base": "44 de 175 links, em 15 resumos"
+    },
+    {
+      "percent": 73.3,
+      "label": "dos resumos de IA do Google citam ao menos um link do Instagram",
+      "base": "11 de 15 resumos"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Perplexity",
+      "title": "Fontes citadas pelo Perplexity, por tipo de site",
+      "base": "154 links em 45 respostas: 15 perguntas, três repetições.",
+      "bars": [
+        {
+          "label": "Farmácias e lojas",
+          "percent": 57.8,
+          "count": "89 de 154"
+        },
+        {
+          "label": "Portais de conteúdo",
+          "percent": 26.0,
+          "count": "40 de 154"
+        },
+        {
+          "label": "Sites de produtos",
+          "percent": 5.8,
+          "count": "9 de 154"
+        },
+        {
+          "label": "Sites de laboratórios",
+          "percent": 4.5,
+          "count": "7 de 154"
+        },
+        {
+          "label": "Outros",
+          "percent": 3.9,
+          "count": "6 de 154"
+        },
+        {
+          "label": "Médicos e clínicas",
+          "percent": 1.9,
+          "count": "3 de 154"
+        }
+      ]
+    },
+    {
+      "tab": "Google",
+      "title": "Fontes citadas pelo resumo de IA do Google, por tipo de site",
+      "base": "175 links em 15 resumos: 15 perguntas, uma busca cada.",
+      "bars": [
+        {
+          "label": "Farmácias e lojas",
+          "percent": 33.1,
+          "count": "58 de 175"
+        },
+        {
+          "label": "Redes sociais e vídeos",
+          "percent": 25.1,
+          "count": "44 de 175"
+        },
+        {
+          "label": "Portais de conteúdo",
+          "percent": 24.6,
+          "count": "43 de 175"
+        },
+        {
+          "label": "Médicos e clínicas",
+          "percent": 7.4,
+          "count": "13 de 175"
+        },
+        {
+          "label": "Outros",
+          "percent": 4.0,
+          "count": "7 de 175"
+        },
+        {
+          "label": "Sites de produtos",
+          "percent": 3.4,
+          "count": "6 de 175"
+        },
+        {
+          "label": "Sites de laboratórios",
+          "percent": 2.3,
+          "count": "4 de 175"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "As perguntas são sobre marcas de remédios e suplementos, o que favorece farmácias e lojas.",
+    "A classificação por tipo de site foi feita por domínio. As duas IAs são medidas separadas e nunca são somadas."
+  ]
+}

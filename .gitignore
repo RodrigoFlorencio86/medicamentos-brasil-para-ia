@@ -1,0 +1,32 @@
+# Dependências
+node_modules/
+
+# Build
+dist/
+
+# Dados baixados (CSV da ANVISA e CMED — grandes e regeneráveis automaticamente)
+/data/
+
+# Saída do build de release (gerada pelo CI, não comitada)
+/release-output/
+
+# Logs
+*.log
+npm-debug.log*
+*.js.map
+
+# Ambiente
+.env
+.env.local
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Montagem da pasta de bulas, só na máquina que publica
+docker-compose.override.yml

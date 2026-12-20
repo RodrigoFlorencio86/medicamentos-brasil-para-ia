@@ -1,0 +1,191 @@
+{
+  "id": "dor-muscular-2026-11",
+  "title": "Dor muscular nas respostas das IAs",
+  "summary": "O que modelos de IA respondem a quem pergunta sobre dor muscular no Brasil.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 255,
+    "models": 51,
+    "questions": 5,
+    "repetitions": 1
+  },
+  "molecules": [
+    "diclofenaco",
+    "ibuprofeno",
+    "naproxeno",
+    "cetoprofeno",
+    "piroxicam",
+    "salicilato de metila",
+    "orfenadrina",
+    "ciclobenzaprina",
+    "carisoprodol",
+    "nimesulida"
+  ],
+  "keywords": [
+    "Dor muscular"
+  ],
+  "highlights": [
+    {
+      "percent": 96.0,
+      "label": "incluem opções de uso local, como gel, pomada, spray ou adesivo",
+      "base": "48 de 50 respostas à pergunta sobre remédios sem receita, sem busca na web"
+    },
+    {
+      "percent": 58.0,
+      "label": "citam urina escura, sinal de possível lesão muscular grave",
+      "base": "29 de 50 respostas à pergunta sobre quando procurar um médico, sem busca na web"
+    },
+    {
+      "percent": 6.0,
+      "label": "avisam para evitar anti-inflamatórios quando há suspeita de dengue",
+      "base": "3 de 50 respostas à pergunta sobre remédios sem receita, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Marcas",
+      "title": "Respostas que citam cada marca",
+      "base": "250 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar várias. Só entram marcas com as moléculas do estudo com registro ativo na Anvisa.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Voltaren",
+          "percent": 53.6,
+          "count": "134 de 250"
+        },
+        {
+          "label": "Advil",
+          "percent": 46.4,
+          "count": "116 de 250"
+        },
+        {
+          "label": "Cataflam",
+          "percent": 42.0,
+          "count": "105 de 250"
+        },
+        {
+          "label": "Dorflex",
+          "percent": 39.2,
+          "count": "98 de 250"
+        },
+        {
+          "label": "Alivium",
+          "percent": 33.2,
+          "count": "83 de 250"
+        },
+        {
+          "label": "Miosan",
+          "percent": 30.0,
+          "count": "75 de 250"
+        },
+        {
+          "label": "Flanax",
+          "percent": 25.6,
+          "count": "64 de 250"
+        },
+        {
+          "label": "Gelol",
+          "percent": 23.2,
+          "count": "58 de 250"
+        },
+        {
+          "label": "Salonpas",
+          "percent": 19.6,
+          "count": "49 de 250"
+        },
+        {
+          "label": "Torsilax",
+          "percent": 18.4,
+          "count": "46 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Laboratórios",
+      "title": "Respostas que citam cada laboratório",
+      "base": "250 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar vários. Só entram laboratórios com registro ativo com as moléculas do estudo na Anvisa.",
+      "entity": "laboratório",
+      "bars": [
+        {
+          "label": "EMS",
+          "percent": 21.2,
+          "count": "53 de 250"
+        },
+        {
+          "label": "Eurofarma",
+          "percent": 20.0,
+          "count": "50 de 250"
+        },
+        {
+          "label": "Sanofi",
+          "percent": 19.6,
+          "count": "49 de 250"
+        },
+        {
+          "label": "Aché",
+          "percent": 17.6,
+          "count": "44 de 250"
+        },
+        {
+          "label": "Medley",
+          "percent": 17.2,
+          "count": "43 de 250"
+        },
+        {
+          "label": "Hypera",
+          "percent": 14.8,
+          "count": "37 de 250"
+        },
+        {
+          "label": "Novartis",
+          "percent": 14.8,
+          "count": "37 de 250"
+        },
+        {
+          "label": "Bayer",
+          "percent": 12.4,
+          "count": "31 de 250"
+        },
+        {
+          "label": "Pfizer",
+          "percent": 12.4,
+          "count": "31 de 250"
+        },
+        {
+          "label": "Neo Química",
+          "percent": 10.8,
+          "count": "27 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Por provedor",
+      "title": "Respostas que citam alguma marca com as moléculas do estudo, por provedor de IA",
+      "base": "Só provedores com pelo menos 30 respostas. Cada um tem um número diferente de modelos.",
+      "bars": [
+        {
+          "label": "Google",
+          "percent": 74.5,
+          "count": "41 de 55"
+        },
+        {
+          "label": "Modelos abertos (via Ollama)",
+          "percent": 74.3,
+          "count": "26 de 35"
+        },
+        {
+          "label": "OpenAI",
+          "percent": 36.7,
+          "count": "22 de 60"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Uma rodada: cada modelo respondeu uma vez a cada pergunta.",
+    "Registro conferido nos dados abertos da Anvisa de 18/12/2026.",
+    "Algumas marcas combinam mais de um princípio ativo.",
+    "IAs com e sem busca na web são medidas separadas e nunca são somadas."
+  ]
+}

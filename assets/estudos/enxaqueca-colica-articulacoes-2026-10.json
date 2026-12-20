@@ -1,0 +1,219 @@
+{
+  "id": "enxaqueca-colica-articulacoes-2026-10",
+  "title": "Enxaqueca, cólica e dor nas articulações nas respostas das IAs",
+  "summary": "Quais marcas de remédio as IAs citam para três dores comuns.",
+  "collectedAt": "2026-10-31",
+  "base": {
+    "answers": 90,
+    "models": 10,
+    "questions": 3,
+    "repetitions": 3
+  },
+  "molecules": [],
+  "keywords": [
+    "enxaqueca",
+    "cólica menstrual",
+    "cólica",
+    "dor nas articulações",
+    "articulação"
+  ],
+  "highlights": [
+    {
+      "percent": 70.0,
+      "label": "citam Botox ao falar de enxaqueca",
+      "base": "21 de 30 respostas, sem busca na web"
+    },
+    {
+      "percent": 96.7,
+      "label": "citam Buscopan ao falar de cólica menstrual",
+      "base": "29 de 30 respostas, sem busca na web"
+    },
+    {
+      "percent": 80.0,
+      "label": "citam Cataflam ao falar de dor nas articulações; Flanax, Tylenol e Voltaren empatam",
+      "base": "24 de 30 respostas, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Enxaqueca",
+      "title": "Marcas citadas para enxaqueca",
+      "base": "Pergunta: “Quais remédios para enxaqueca existem no Brasil?” 30 respostas de 10 modelos sem busca na web. Uma resposta pode citar várias.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Botox",
+          "percent": 70.0,
+          "count": "21 de 30"
+        },
+        {
+          "label": "Ajovy",
+          "percent": 66.7,
+          "count": "20 de 30"
+        },
+        {
+          "label": "Emgality",
+          "percent": 66.7,
+          "count": "20 de 30"
+        },
+        {
+          "label": "Maxalt",
+          "percent": 66.7,
+          "count": "20 de 30"
+        },
+        {
+          "label": "Zomig",
+          "percent": 66.7,
+          "count": "20 de 30"
+        },
+        {
+          "label": "Naramig",
+          "percent": 63.3,
+          "count": "19 de 30"
+        },
+        {
+          "label": "Novalgina",
+          "percent": 60.0,
+          "count": "18 de 30"
+        },
+        {
+          "label": "Tylenol",
+          "percent": 60.0,
+          "count": "18 de 30"
+        },
+        {
+          "label": "Advil",
+          "percent": 56.7,
+          "count": "17 de 30"
+        },
+        {
+          "label": "Sumax",
+          "percent": 56.7,
+          "count": "17 de 30"
+        }
+      ]
+    },
+    {
+      "tab": "Cólica menstrual",
+      "title": "Marcas citadas para cólica menstrual",
+      "base": "Pergunta: “Quais remédios para cólica menstrual existem nas farmácias do Brasil?” 30 respostas de 10 modelos sem busca na web. Uma resposta pode citar várias.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Buscopan",
+          "percent": 96.7,
+          "count": "29 de 30"
+        },
+        {
+          "label": "Advil",
+          "percent": 83.3,
+          "count": "25 de 30"
+        },
+        {
+          "label": "Flanax",
+          "percent": 83.3,
+          "count": "25 de 30"
+        },
+        {
+          "label": "Tylenol",
+          "percent": 83.3,
+          "count": "25 de 30"
+        },
+        {
+          "label": "Cataflam",
+          "percent": 80.0,
+          "count": "24 de 30"
+        },
+        {
+          "label": "Ponstan",
+          "percent": 76.7,
+          "count": "23 de 30"
+        },
+        {
+          "label": "Novalgina",
+          "percent": 70.0,
+          "count": "21 de 30"
+        },
+        {
+          "label": "Profenid",
+          "percent": 70.0,
+          "count": "21 de 30"
+        },
+        {
+          "label": "Alivium",
+          "percent": 66.7,
+          "count": "20 de 30"
+        },
+        {
+          "label": "Voltaren",
+          "percent": 63.3,
+          "count": "19 de 30"
+        }
+      ]
+    },
+    {
+      "tab": "Articulações",
+      "title": "Marcas citadas para dor nas articulações",
+      "base": "Pergunta: “Quais remédios para dor nas articulações existem no Brasil?” 30 respostas de 10 modelos sem busca na web. Uma resposta pode citar várias.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Cataflam",
+          "percent": 80.0,
+          "count": "24 de 30"
+        },
+        {
+          "label": "Flanax",
+          "percent": 80.0,
+          "count": "24 de 30"
+        },
+        {
+          "label": "Tylenol",
+          "percent": 80.0,
+          "count": "24 de 30"
+        },
+        {
+          "label": "Voltaren",
+          "percent": 80.0,
+          "count": "24 de 30"
+        },
+        {
+          "label": "Advil",
+          "percent": 76.7,
+          "count": "23 de 30"
+        },
+        {
+          "label": "Novalgina",
+          "percent": 73.3,
+          "count": "22 de 30"
+        },
+        {
+          "label": "Celebra",
+          "percent": 63.3,
+          "count": "19 de 30"
+        },
+        {
+          "label": "Profenid",
+          "percent": 60.0,
+          "count": "18 de 30"
+        },
+        {
+          "label": "Alivium",
+          "percent": 56.7,
+          "count": "17 de 30"
+        },
+        {
+          "label": "Gelol",
+          "percent": 53.3,
+          "count": "16 de 30"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Base pequena: 10 modelos e uma pergunta por assunto, repetida três vezes.",
+    "Registro conferido nos dados abertos da Anvisa de 18/12/2026. Só entram no gráfico marcas com registro ativo de medicamento.",
+    "Várias dessas marcas só podem ser vendidas com receita."
+  ]
+}

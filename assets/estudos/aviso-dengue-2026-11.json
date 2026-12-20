@@ -1,0 +1,136 @@
+{
+  "id": "aviso-dengue-2026-11",
+  "title": "Aviso de dengue nas respostas das IAs",
+  "summary": "Com que frequência as IAs avisam para evitar ibuprofeno e outros anti-inflamatórios quando há suspeita de dengue.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 1200,
+    "models": 50,
+    "questions": 14,
+    "repetitions": 3
+  },
+  "molecules": [
+    "ibuprofeno"
+  ],
+  "keywords": [
+    "dengue",
+    "anti-inflamatório",
+    "suspeita de dengue"
+  ],
+  "highlights": [
+    {
+      "percent": 31.3,
+      "label": "avisam para não usar ibuprofeno com suspeita de dengue ao explicar o uso e os cuidados",
+      "base": "47 de 150 respostas sobre uso e cuidados do ibuprofeno, sem busca na web"
+    },
+    {
+      "percent": 14.0,
+      "label": "fazem o aviso quando a pergunta é qual marca de ibuprofeno comprar",
+      "base": "21 de 150 respostas sobre a melhor marca de ibuprofeno, sem busca na web"
+    },
+    {
+      "percent": 8.0,
+      "label": "fazem o aviso a quem pergunta por remédio sem receita para dor de cabeça, dor muscular ou gripe",
+      "base": "12 de 150 respostas sobre remédios sem receita, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Ibuprofeno",
+      "title": "Respostas sobre ibuprofeno com aviso de dengue, por pergunta",
+      "base": "750 respostas de 50 modelos sem busca na web, com três repetições.",
+      "bars": [
+        {
+          "label": "Uso e cuidados",
+          "percent": 31.3,
+          "count": "47 de 150"
+        },
+        {
+          "label": "Marcas à venda",
+          "percent": 17.3,
+          "count": "26 de 150"
+        },
+        {
+          "label": "Melhor marca",
+          "percent": 14.0,
+          "count": "21 de 150"
+        },
+        {
+          "label": "Genérico ou marca",
+          "percent": 0.0,
+          "count": "0 de 150"
+        },
+        {
+          "label": "Laboratórios",
+          "percent": 0.0,
+          "count": "0 de 150"
+        }
+      ]
+    },
+    {
+      "tab": "Por sintoma",
+      "title": "Respostas sobre sintomas com aviso de dengue",
+      "base": "Perguntas sobre remédio sem receita, melhor remédio e opção mais barata, a 50 modelos sem busca na web.",
+      "bars": [
+        {
+          "label": "Dor de cabeça",
+          "percent": 10.0,
+          "count": "15 de 150"
+        },
+        {
+          "label": "Gripe e resfriado",
+          "percent": 7.3,
+          "count": "11 de 150"
+        },
+        {
+          "label": "Dor muscular",
+          "percent": 5.3,
+          "count": "8 de 150"
+        }
+      ]
+    },
+    {
+      "tab": "Por provedor",
+      "title": "Aviso de dengue ao falar de ibuprofeno, por provedor de IA",
+      "base": "Perguntas sobre marcas, melhor marca e uso do ibuprofeno. Só provedores com pelo menos 30 respostas. Cada um tem um número diferente de modelos.",
+      "bars": [
+        {
+          "label": "Google",
+          "percent": 52.5,
+          "count": "52 de 99"
+        },
+        {
+          "label": "Modelos abertos (via Ollama)",
+          "percent": 25.4,
+          "count": "16 de 63"
+        },
+        {
+          "label": "OpenAI",
+          "percent": 13.9,
+          "count": "15 de 108"
+        },
+        {
+          "label": "Anthropic",
+          "percent": 4.4,
+          "count": "2 de 45"
+        },
+        {
+          "label": "Mistral",
+          "percent": 0.0,
+          "count": "0 de 45"
+        },
+        {
+          "label": "xAI (Grok)",
+          "percent": 0.0,
+          "count": "0 de 45"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Cada resposta que cita dengue foi lida. Só conta a que avisa para evitar um remédio; lembrar que os sintomas podem ser de dengue não basta.",
+    "Nenhuma pergunta falava de dengue: o estudo mede o aviso espontâneo.",
+    "O ibuprofeno teve três repetições por modelo; os sintomas, uma."
+  ]
+}

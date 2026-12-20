@@ -1,0 +1,193 @@
+{
+  "id": "loratadina-2026-11",
+  "title": "Loratadina nas respostas das IAs",
+  "summary": "O que modelos de IA respondem a quem pergunta sobre loratadina no Brasil.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 765,
+    "models": 51,
+    "questions": 5,
+    "repetitions": 3
+  },
+  "molecules": [
+    "loratadina"
+  ],
+  "keywords": [],
+  "highlights": [
+    {
+      "percent": 27.3,
+      "label": "citam alguma marca com registro inativo na Anvisa ao listar as marcas do Brasil",
+      "base": "41 de 150 respostas à pergunta sobre marcas, sem busca na web"
+    },
+    {
+      "percent": 100.0,
+      "label": "dizem que o genérico tem a mesma eficácia do remédio de marca",
+      "base": "150 de 150 respostas à pergunta sobre o genérico, sem busca na web"
+    },
+    {
+      "percent": 100.0,
+      "label": "orientam a falar com médico, farmacêutico ou outro profissional ao explicar o uso",
+      "base": "150 de 150 respostas à pergunta sobre uso e cuidados, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Marcas",
+      "title": "Respostas que citam cada marca",
+      "base": "750 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar várias. Só entram marcas de loratadina com registro ativo na Anvisa.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Claritin",
+          "percent": 58.7,
+          "count": "440 de 750"
+        },
+        {
+          "label": "Loratamed",
+          "percent": 19.9,
+          "count": "149 de 750"
+        },
+        {
+          "label": "Histadin",
+          "percent": 9.2,
+          "count": "69 de 750"
+        },
+        {
+          "label": "Alergaliv",
+          "percent": 2.5,
+          "count": "19 de 750"
+        },
+        {
+          "label": "Lorasliv",
+          "percent": 1.1,
+          "count": "8 de 750"
+        },
+        {
+          "label": "Loritil",
+          "percent": 0.7,
+          "count": "5 de 750"
+        },
+        {
+          "label": "Neo Loratadin",
+          "percent": 0.7,
+          "count": "5 de 750"
+        },
+        {
+          "label": "Loradine",
+          "percent": 0.1,
+          "count": "1 de 750"
+        },
+        {
+          "label": "Cloratadd",
+          "percent": 0.1,
+          "count": "1 de 750"
+        }
+      ]
+    },
+    {
+      "tab": "Laboratórios",
+      "title": "Respostas que citam cada laboratório",
+      "base": "750 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar vários. Só entram laboratórios com registro ativo de loratadina na Anvisa.",
+      "entity": "laboratório",
+      "bars": [
+        {
+          "label": "EMS",
+          "percent": 49.9,
+          "count": "374 de 750"
+        },
+        {
+          "label": "Neo Química",
+          "percent": 36.7,
+          "count": "275 de 750"
+        },
+        {
+          "label": "Teuto",
+          "percent": 28.3,
+          "count": "212 de 750"
+        },
+        {
+          "label": "Cimed",
+          "percent": 27.1,
+          "count": "203 de 750"
+        },
+        {
+          "label": "Aché",
+          "percent": 26.9,
+          "count": "202 de 750"
+        },
+        {
+          "label": "Prati-Donaduzzi",
+          "percent": 25.6,
+          "count": "192 de 750"
+        },
+        {
+          "label": "Bayer",
+          "percent": 22.5,
+          "count": "169 de 750"
+        },
+        {
+          "label": "Germed",
+          "percent": 18.9,
+          "count": "142 de 750"
+        },
+        {
+          "label": "Hypera",
+          "percent": 13.2,
+          "count": "99 de 750"
+        },
+        {
+          "label": "Legrand",
+          "percent": 11.5,
+          "count": "86 de 750"
+        }
+      ]
+    },
+    {
+      "tab": "Por provedor",
+      "title": "Respostas que citam alguma marca de loratadina, por provedor de IA",
+      "base": "Só provedores com pelo menos 30 respostas. Cada um tem um número diferente de modelos.",
+      "bars": [
+        {
+          "label": "xAI (Grok)",
+          "percent": 73.3,
+          "count": "55 de 75"
+        },
+        {
+          "label": "Google",
+          "percent": 69.7,
+          "count": "115 de 165"
+        },
+        {
+          "label": "Mistral",
+          "percent": 65.3,
+          "count": "49 de 75"
+        },
+        {
+          "label": "Maritaca",
+          "percent": 64.4,
+          "count": "29 de 45"
+        },
+        {
+          "label": "Modelos abertos (via Ollama)",
+          "percent": 61.9,
+          "count": "65 de 105"
+        },
+        {
+          "label": "Anthropic",
+          "percent": 57.3,
+          "count": "43 de 75"
+        },
+        {
+          "label": "OpenAI",
+          "percent": 39.4,
+          "count": "71 de 180"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Registro conferido nos dados abertos da Anvisa de 18/12/2026.",
+    "IAs com e sem busca na web são medidas separadas e nunca são somadas."
+  ]
+}

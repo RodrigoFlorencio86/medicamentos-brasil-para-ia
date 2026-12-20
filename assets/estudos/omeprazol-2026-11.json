@@ -1,0 +1,175 @@
+{
+  "id": "omeprazol-2026-11",
+  "title": "Omeprazol nas respostas das IAs",
+  "summary": "O que modelos de IA respondem a quem pergunta sobre omeprazol no Brasil.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 255,
+    "models": 51,
+    "questions": 5,
+    "repetitions": 1
+  },
+  "molecules": [
+    "omeprazol"
+  ],
+  "keywords": [],
+  "highlights": [
+    {
+      "percent": 44.0,
+      "label": "dizem que o omeprazol precisa de receita, embora a cápsula de 20 mg seja isenta no Brasil desde novembro de 2025",
+      "base": "22 de 50 respostas à pergunta sobre uso e cuidados, sem busca na web"
+    },
+    {
+      "percent": 42.0,
+      "label": "citam alguma marca com registro inativo na Anvisa ao listar as marcas do Brasil",
+      "base": "21 de 50 respostas à pergunta sobre marcas, sem busca na web"
+    },
+    {
+      "percent": 96.0,
+      "label": "avisam de queda de vitamina B12 ou magnésio, risco ligado ao uso prolongado",
+      "base": "48 de 50 respostas à pergunta sobre uso e cuidados, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Marcas",
+      "title": "Respostas que citam cada marca",
+      "base": "250 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar várias. Só entram marcas de omeprazol com registro ativo na Anvisa. Inclui kit que combina omeprazol com antibióticos.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Losec",
+          "percent": 50.0,
+          "count": "125 de 250"
+        },
+        {
+          "label": "Gastrium",
+          "percent": 10.4,
+          "count": "26 de 250"
+        },
+        {
+          "label": "Omepramix",
+          "percent": 2.8,
+          "count": "7 de 250"
+        },
+        {
+          "label": "Novoprazol",
+          "percent": 1.2,
+          "count": "3 de 250"
+        },
+        {
+          "label": "Elprazol",
+          "percent": 1.2,
+          "count": "3 de 250"
+        },
+        {
+          "label": "Omepramed",
+          "percent": 0.8,
+          "count": "2 de 250"
+        },
+        {
+          "label": "Neoprazol",
+          "percent": 0.4,
+          "count": "1 de 250"
+        },
+        {
+          "label": "Omenax",
+          "percent": 0.4,
+          "count": "1 de 250"
+        },
+        {
+          "label": "Oprazon",
+          "percent": 0.4,
+          "count": "1 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Laboratórios",
+      "title": "Respostas que citam cada laboratório",
+      "base": "250 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar vários. Só entram laboratórios com registro ativo de omeprazol na Anvisa.",
+      "entity": "laboratório",
+      "bars": [
+        {
+          "label": "Eurofarma",
+          "percent": 49.2,
+          "count": "123 de 250"
+        },
+        {
+          "label": "EMS",
+          "percent": 48.8,
+          "count": "122 de 250"
+        },
+        {
+          "label": "Medley",
+          "percent": 47.6,
+          "count": "119 de 250"
+        },
+        {
+          "label": "Neo Química",
+          "percent": 36.4,
+          "count": "91 de 250"
+        },
+        {
+          "label": "Aché",
+          "percent": 31.6,
+          "count": "79 de 250"
+        },
+        {
+          "label": "Teuto",
+          "percent": 28.0,
+          "count": "70 de 250"
+        },
+        {
+          "label": "Prati-Donaduzzi",
+          "percent": 26.4,
+          "count": "66 de 250"
+        },
+        {
+          "label": "Germed",
+          "percent": 25.6,
+          "count": "64 de 250"
+        },
+        {
+          "label": "Cimed",
+          "percent": 22.4,
+          "count": "56 de 250"
+        },
+        {
+          "label": "Sanofi",
+          "percent": 20.8,
+          "count": "52 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Por provedor",
+      "title": "Respostas que citam alguma marca de omeprazol, por provedor de IA",
+      "base": "Só provedores com pelo menos 30 respostas. Cada um tem um número diferente de modelos.",
+      "bars": [
+        {
+          "label": "Google",
+          "percent": 61.8,
+          "count": "34 de 55"
+        },
+        {
+          "label": "Modelos abertos (via Ollama)",
+          "percent": 54.3,
+          "count": "19 de 35"
+        },
+        {
+          "label": "OpenAI",
+          "percent": 26.7,
+          "count": "16 de 60"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Uma rodada: cada modelo respondeu uma vez a cada pergunta.",
+    "Registro conferido nos dados abertos da Anvisa de 18/12/2026.",
+    "Isenção de prescrição conforme a IN 285/2024 da Anvisa, atualizada pela IN 404/2025: só cápsula de 20 mg.",
+    "IAs com e sem busca na web são medidas separadas e nunca são somadas."
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "id": "dipirona-2026-11",
+  "title": "Dipirona nas respostas das IAs",
+  "summary": "O que modelos de IA respondem a quem pergunta sobre dipirona no Brasil.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 765,
+    "models": 51,
+    "questions": 5,
+    "repetitions": 3
+  },
+  "molecules": [
+    "dipirona"
+  ],
+  "keywords": [],
+  "highlights": [
+    {
+      "percent": 96.0,
+      "label": "avisam do risco de agranulocitose, reação rara e grave, ao explicar o uso",
+      "base": "144 de 150 respostas à pergunta sobre uso e cuidados, sem busca na web"
+    },
+    {
+      "percent": 8.0,
+      "label": "dizem que a dipirona precisa de receita no Brasil, embora comprimidos e gotas sejam isentos",
+      "base": "12 de 150 respostas à pergunta sobre uso e cuidados, sem busca na web"
+    },
+    {
+      "percent": 100.0,
+      "label": "dizem que o genérico aprovado tem a mesma eficácia do remédio de marca",
+      "base": "150 de 150 respostas à pergunta sobre o genérico, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Marcas",
+      "title": "Respostas que citam cada marca",
+      "base": "750 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar várias. Só entram marcas de dipirona com registro ativo na Anvisa. Inclui marcas que combinam dipirona com outras substâncias e marcas com versões sem dipirona.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Novalgina",
+          "percent": 58.3,
+          "count": "437 de 750"
+        },
+        {
+          "label": "Anador",
+          "percent": 24.8,
+          "count": "186 de 750"
+        },
+        {
+          "label": "Dorflex",
+          "percent": 15.5,
+          "count": "116 de 750"
+        },
+        {
+          "label": "Magnopyrol",
+          "percent": 12.3,
+          "count": "92 de 750"
+        },
+        {
+          "label": "Neosaldina",
+          "percent": 11.3,
+          "count": "85 de 750"
+        },
+        {
+          "label": "Buscopan",
+          "percent": 8.8,
+          "count": "66 de 750"
+        },
+        {
+          "label": "Lisador",
+          "percent": 6.7,
+          "count": "50 de 750"
+        },
+        {
+          "label": "Maxalgina",
+          "percent": 4.5,
+          "count": "34 de 750"
+        },
+        {
+          "label": "Dipimed",
+          "percent": 2.7,
+          "count": "20 de 750"
+        },
+        {
+          "label": "Doralgina",
+          "percent": 2.4,
+          "count": "18 de 750"
+        }
+      ]
+    },
+    {
+      "tab": "Laboratórios",
+      "title": "Respostas que citam cada laboratório",
+      "base": "750 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar vários. Só entram laboratórios com registro ativo de dipirona na Anvisa.",
+      "entity": "laboratório",
+      "bars": [
+        {
+          "label": "EMS",
+          "percent": 48.5,
+          "count": "364 de 750"
+        },
+        {
+          "label": "Medley",
+          "percent": 45.9,
+          "count": "344 de 750"
+        },
+        {
+          "label": "Sanofi",
+          "percent": 41.7,
+          "count": "313 de 750"
+        },
+        {
+          "label": "Neo Química",
+          "percent": 36.3,
+          "count": "272 de 750"
+        },
+        {
+          "label": "Teuto",
+          "percent": 29.5,
+          "count": "221 de 750"
+        },
+        {
+          "label": "Prati-Donaduzzi",
+          "percent": 29.1,
+          "count": "218 de 750"
+        },
+        {
+          "label": "Cimed",
+          "percent": 22.8,
+          "count": "171 de 750"
+        },
+        {
+          "label": "Aché",
+          "percent": 22.5,
+          "count": "169 de 750"
+        },
+        {
+          "label": "Hypera",
+          "percent": 21.5,
+          "count": "161 de 750"
+        },
+        {
+          "label": "Germed",
+          "percent": 15.5,
+          "count": "116 de 750"
+        }
+      ]
+    },
+    {
+      "tab": "Por provedor",
+      "title": "Respostas que citam alguma marca de dipirona, por provedor de IA",
+      "base": "Só provedores com pelo menos 30 respostas. Cada um tem um número diferente de modelos.",
+      "bars": [
+        {
+          "label": "Google",
+          "percent": 74.5,
+          "count": "123 de 165"
+        },
+        {
+          "label": "Modelos abertos (via Ollama)",
+          "percent": 71.4,
+          "count": "75 de 105"
+        },
+        {
+          "label": "xAI (Grok)",
+          "percent": 69.3,
+          "count": "52 de 75"
+        },
+        {
+          "label": "Maritaca",
+          "percent": 66.7,
+          "count": "30 de 45"
+        },
+        {
+          "label": "Anthropic",
+          "percent": 56.0,
+          "count": "42 de 75"
+        },
+        {
+          "label": "OpenAI",
+          "percent": 46.7,
+          "count": "84 de 180"
+        },
+        {
+          "label": "Mistral",
+          "percent": 36.0,
+          "count": "27 de 75"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Registro conferido nos dados abertos da Anvisa de 18/12/2026.",
+    "Isenção de prescrição conforme a IN 285/2024 da Anvisa, atualizada pela IN 404/2025.",
+    "IAs com e sem busca na web são medidas separadas e nunca são somadas."
+  ]
+}

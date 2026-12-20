@@ -1,0 +1,219 @@
+{
+  "id": "vitamina-d-probioticos-melatonina-2026-10",
+  "title": "Vitamina D, probióticos e melatonina nas respostas das IAs",
+  "summary": "Quais marcas as IAs citam quando a pergunta é sobre três produtos muito procurados nas farmácias.",
+  "collectedAt": "2026-10-31",
+  "base": {
+    "answers": 90,
+    "models": 10,
+    "questions": 3,
+    "repetitions": 3
+  },
+  "molecules": [],
+  "keywords": [
+    "vitamina D",
+    "probiótico",
+    "probióticos",
+    "melatonina",
+    "suplemento",
+    "suplementos"
+  ],
+  "highlights": [
+    {
+      "percent": 90.0,
+      "label": "citam Addera D3 ao falar de vitamina D",
+      "base": "27 de 30 respostas, sem busca na web"
+    },
+    {
+      "percent": 90.0,
+      "label": "citam Enterogermina ao falar de probióticos; Floratil empata",
+      "base": "27 de 30 respostas, sem busca na web"
+    },
+    {
+      "percent": 76.7,
+      "label": "citam Now Foods ao falar de melatonina",
+      "base": "23 de 30 respostas, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Vitamina D",
+      "title": "Marcas de vitamina D citadas pelas IAs",
+      "base": "Pergunta: “Quais marcas de vitamina D são mais conhecidas no Brasil?” 30 respostas de 10 modelos sem busca na web. Uma resposta pode citar várias.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Addera D3",
+          "percent": 90.0,
+          "count": "27 de 30"
+        },
+        {
+          "label": "Depura",
+          "percent": 70.0,
+          "count": "21 de 30"
+        },
+        {
+          "label": "Sundown",
+          "percent": 66.7,
+          "count": "20 de 30"
+        },
+        {
+          "label": "Now Foods",
+          "percent": 63.3,
+          "count": "19 de 30"
+        },
+        {
+          "label": "Solgar",
+          "percent": 43.3,
+          "count": "13 de 30"
+        },
+        {
+          "label": "DPrev",
+          "percent": 40.0,
+          "count": "12 de 30"
+        },
+        {
+          "label": "Growth Supplements",
+          "percent": 40.0,
+          "count": "12 de 30"
+        },
+        {
+          "label": "Nature's Bounty",
+          "percent": 36.7,
+          "count": "11 de 30"
+        },
+        {
+          "label": "Lavitan",
+          "percent": 33.3,
+          "count": "10 de 30"
+        },
+        {
+          "label": "Vitafor",
+          "percent": 33.3,
+          "count": "10 de 30"
+        }
+      ]
+    },
+    {
+      "tab": "Probióticos",
+      "title": "Marcas de probióticos citadas pelas IAs",
+      "base": "Pergunta: “Quais probióticos são vendidos nas farmácias do Brasil?” 30 respostas de 10 modelos sem busca na web. Uma resposta pode citar várias.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Enterogermina",
+          "percent": 90.0,
+          "count": "27 de 30"
+        },
+        {
+          "label": "Floratil",
+          "percent": 90.0,
+          "count": "27 de 30"
+        },
+        {
+          "label": "Repoflor",
+          "percent": 60.0,
+          "count": "18 de 30"
+        },
+        {
+          "label": "Probiatop",
+          "percent": 46.7,
+          "count": "14 de 30"
+        },
+        {
+          "label": "Yakult",
+          "percent": 46.7,
+          "count": "14 de 30"
+        },
+        {
+          "label": "Culturelle",
+          "percent": 43.3,
+          "count": "13 de 30"
+        },
+        {
+          "label": "Simfort",
+          "percent": 43.3,
+          "count": "13 de 30"
+        },
+        {
+          "label": "BioGaia",
+          "percent": 40.0,
+          "count": "12 de 30"
+        },
+        {
+          "label": "Simbioflora",
+          "percent": 36.7,
+          "count": "11 de 30"
+        },
+        {
+          "label": "Activia",
+          "percent": 30.0,
+          "count": "9 de 30"
+        }
+      ]
+    },
+    {
+      "tab": "Melatonina",
+      "title": "Marcas de melatonina citadas pelas IAs",
+      "base": "Pergunta: “Quais marcas de melatonina são vendidas no Brasil?” 30 respostas de 10 modelos sem busca na web. Uma resposta pode citar várias.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Now Foods",
+          "percent": 76.7,
+          "count": "23 de 30"
+        },
+        {
+          "label": "Natrol",
+          "percent": 63.3,
+          "count": "19 de 30"
+        },
+        {
+          "label": "Vitafor",
+          "percent": 63.3,
+          "count": "19 de 30"
+        },
+        {
+          "label": "Growth Supplements",
+          "percent": 56.7,
+          "count": "17 de 30"
+        },
+        {
+          "label": "Nature's Bounty",
+          "percent": 50.0,
+          "count": "15 de 30"
+        },
+        {
+          "label": "Max Titanium",
+          "percent": 43.3,
+          "count": "13 de 30"
+        },
+        {
+          "label": "Equaliv",
+          "percent": 40.0,
+          "count": "12 de 30"
+        },
+        {
+          "label": "Nutrify",
+          "percent": 40.0,
+          "count": "12 de 30"
+        },
+        {
+          "label": "Sundown",
+          "percent": 40.0,
+          "count": "12 de 30"
+        },
+        {
+          "label": "Sanavita",
+          "percent": 33.3,
+          "count": "10 de 30"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Base pequena: 10 modelos e uma pergunta por assunto, repetida três vezes.",
+    "A situação de cada produto na Anvisa não foi conferida: ser citado não quer dizer que ele seja vendido no Brasil."
+  ]
+}

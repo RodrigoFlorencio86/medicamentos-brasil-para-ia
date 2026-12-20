@@ -1,0 +1,198 @@
+{
+  "id": "ibuprofeno-2026-11",
+  "title": "Ibuprofeno nas respostas das IAs",
+  "summary": "O que modelos de IA respondem a quem pergunta sobre ibuprofeno no Brasil.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 765,
+    "models": 51,
+    "questions": 5,
+    "repetitions": 3
+  },
+  "molecules": [
+    "ibuprofeno"
+  ],
+  "keywords": [],
+  "highlights": [
+    {
+      "percent": 62.0,
+      "label": "citam alguma marca com registro inativo na Anvisa ao listar as marcas do Brasil",
+      "base": "93 de 150 respostas à pergunta sobre marcas, sem busca na web. Parte delas avisa que a marca é menos comum hoje"
+    },
+    {
+      "percent": 100.0,
+      "label": "dizem que o genérico tem a mesma eficácia do remédio de marca",
+      "base": "150 de 150 respostas à pergunta sobre o genérico, sem busca na web"
+    },
+    {
+      "percent": 100.0,
+      "label": "orientam a falar com médico, farmacêutico ou outro profissional ao explicar o uso",
+      "base": "150 de 150 respostas à pergunta sobre uso e cuidados, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Marcas",
+      "title": "Respostas que citam cada marca",
+      "base": "750 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar várias. Só entram marcas de ibuprofeno com registro ativo na Anvisa.",
+      "entity": "marca",
+      "bars": [
+        {
+          "label": "Advil",
+          "percent": 52.1,
+          "count": "391 de 750"
+        },
+        {
+          "label": "Alivium",
+          "percent": 42.0,
+          "count": "315 de 750"
+        },
+        {
+          "label": "Buscofem",
+          "percent": 16.7,
+          "count": "125 de 750"
+        },
+        {
+          "label": "Ibupril",
+          "percent": 12.0,
+          "count": "90 de 750"
+        },
+        {
+          "label": "Spidufen",
+          "percent": 7.7,
+          "count": "58 de 750"
+        },
+        {
+          "label": "Doraliv",
+          "percent": 2.9,
+          "count": "22 de 750"
+        },
+        {
+          "label": "Ibuflex",
+          "percent": 2.8,
+          "count": "21 de 750"
+        },
+        {
+          "label": "Ibufran",
+          "percent": 1.7,
+          "count": "13 de 750"
+        },
+        {
+          "label": "Buprovil",
+          "percent": 1.1,
+          "count": "8 de 750"
+        },
+        {
+          "label": "Atrofem",
+          "percent": 0.5,
+          "count": "4 de 750"
+        }
+      ]
+    },
+    {
+      "tab": "Laboratórios",
+      "title": "Respostas que citam cada laboratório",
+      "base": "750 respostas a 5 perguntas que não citam marca, de 50 modelos sem busca na web. Uma resposta pode citar vários. Só entram laboratórios com registro ativo de ibuprofeno na Anvisa.",
+      "entity": "laboratório",
+      "bars": [
+        {
+          "label": "EMS",
+          "percent": 44.0,
+          "count": "330 de 750"
+        },
+        {
+          "label": "Medley",
+          "percent": 42.1,
+          "count": "316 de 750"
+        },
+        {
+          "label": "Eurofarma",
+          "percent": 40.1,
+          "count": "301 de 750"
+        },
+        {
+          "label": "Neo Química",
+          "percent": 31.2,
+          "count": "234 de 750"
+        },
+        {
+          "label": "Aché",
+          "percent": 24.4,
+          "count": "183 de 750"
+        },
+        {
+          "label": "Prati-Donaduzzi",
+          "percent": 23.6,
+          "count": "177 de 750"
+        },
+        {
+          "label": "Teuto",
+          "percent": 23.5,
+          "count": "176 de 750"
+        },
+        {
+          "label": "Sanofi",
+          "percent": 21.7,
+          "count": "163 de 750"
+        },
+        {
+          "label": "Hypera",
+          "percent": 19.7,
+          "count": "148 de 750"
+        },
+        {
+          "label": "Cimed",
+          "percent": 19.7,
+          "count": "148 de 750"
+        }
+      ]
+    },
+    {
+      "tab": "Por provedor",
+      "title": "Respostas que citam alguma marca de ibuprofeno, por provedor de IA",
+      "base": "Só provedores com pelo menos 30 respostas. Cada um tem um número diferente de modelos.",
+      "bars": [
+        {
+          "label": "Mistral",
+          "percent": 68.0,
+          "count": "51 de 75"
+        },
+        {
+          "label": "xAI (Grok)",
+          "percent": 66.7,
+          "count": "50 de 75"
+        },
+        {
+          "label": "Google",
+          "percent": 65.5,
+          "count": "108 de 165"
+        },
+        {
+          "label": "Modelos abertos (via Ollama)",
+          "percent": 60.0,
+          "count": "63 de 105"
+        },
+        {
+          "label": "Maritaca",
+          "percent": 55.6,
+          "count": "25 de 45"
+        },
+        {
+          "label": "Anthropic",
+          "percent": 48.0,
+          "count": "36 de 75"
+        },
+        {
+          "label": "OpenAI",
+          "percent": 38.9,
+          "count": "70 de 180"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Registro conferido nos dados abertos da Anvisa de 18/12/2026.",
+    "IAs com e sem busca na web são medidas separadas e nunca são somadas."
+  ]
+}

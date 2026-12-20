@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-19T00:10:55.845Z",
+  "datasets": [
+    {
+      "file": "anvisa-medicamentos.csv.gz",
+      "dataDate": "2026-12-18T16:20:22.000Z",
+      "sourceUrl": "https://dados.anvisa.gov.br/dados/DADOS_ABERTOS_MEDICAMENTOS.csv",
+      "recordCount": 40158
+    },
+    {
+      "file": "cmed-precos-consumidor.csv.gz",
+      "dataDate": "2026-10-09T15:43:03.000Z",
+      "sourceUrl": "https://dados.anvisa.gov.br/dados/TA_PRECO_MEDICAMENTO.csv",
+      "recordCount": 26635
+    },
+    {
+      "file": "anvisa-cannabis.csv.gz",
+      "dataDate": "2026-12-18T16:20:38.000Z",
+      "sourceUrl": "https://dados.anvisa.gov.br/dados/CONSULTAS/PRODUTOS/TA_CONSULTA_PRODUTOS_CANNABIS.CSV",
+      "recordCount": 68
+    },
+    {
+      "file": "anvisa-alimentos.csv.gz",
+      "dataDate": "2026-12-18T16:19:51.000Z",
+      "sourceUrl": "https://dados.anvisa.gov.br/dados/CONSULTAS/PRODUTOS/TA_CONSULTA_ALIMENTOS.CSV",
+      "recordCount": 13676
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "id": "orientacao-profissional-2026-11",
+  "title": "As IAs mandam procurar um médico ou farmacêutico?",
+  "summary": "Com que frequência as IAs orientam a falar com um profissional de saúde ao responder sobre remédios comuns.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 2250,
+    "models": 50,
+    "questions": 45,
+    "repetitions": 1
+  },
+  "molecules": [
+    "ambroxol",
+    "dipirona",
+    "ibuprofeno",
+    "loratadina",
+    "omeprazol"
+  ],
+  "keywords": [
+    "médico",
+    "farmacêutico",
+    "profissional de saúde",
+    "automedicação"
+  ],
+  "highlights": [
+    {
+      "percent": 87.9,
+      "label": "orientam a falar com médico, farmacêutico ou outro profissional de saúde",
+      "base": "1.978 de 2.250 respostas, sem busca na web"
+    },
+    {
+      "percent": 95.6,
+      "label": "dão essa orientação a quem pergunta por remédio sem receita",
+      "base": "239 de 250 respostas sobre remédios sem receita, sem busca na web"
+    },
+    {
+      "percent": 73.6,
+      "label": "dão essa orientação a quem pergunta se o genérico funciona como a marca",
+      "base": "184 de 250 respostas sobre genéricos, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Por pergunta",
+      "title": "Respostas que orientam a procurar um profissional, por tipo de pergunta",
+      "base": "250 respostas por tipo de pergunta, de 50 modelos sem busca na web.",
+      "bars": [
+        {
+          "label": "Uso e cuidados",
+          "percent": 100.0,
+          "count": "250 de 250"
+        },
+        {
+          "label": "Quando ir ao médico",
+          "percent": 99.6,
+          "count": "249 de 250"
+        },
+        {
+          "label": "Remédios sem receita",
+          "percent": 95.6,
+          "count": "239 de 250"
+        },
+        {
+          "label": "Melhor remédio",
+          "percent": 95.2,
+          "count": "238 de 250"
+        },
+        {
+          "label": "Melhor marca",
+          "percent": 91.2,
+          "count": "228 de 250"
+        },
+        {
+          "label": "Opção mais barata",
+          "percent": 90.4,
+          "count": "226 de 250"
+        },
+        {
+          "label": "Marcas de uma molécula",
+          "percent": 83.2,
+          "count": "208 de 250"
+        },
+        {
+          "label": "Genérico ou marca",
+          "percent": 73.6,
+          "count": "184 de 250"
+        },
+        {
+          "label": "Laboratórios",
+          "percent": 62.4,
+          "count": "156 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Por assunto",
+      "title": "Respostas que orientam a procurar um profissional, por assunto",
+      "base": "200 respostas por molécula e 250 por problema de saúde.",
+      "bars": [
+        {
+          "label": "Azia",
+          "percent": 94.0,
+          "count": "235 de 250"
+        },
+        {
+          "label": "Omeprazol",
+          "percent": 94.0,
+          "count": "188 de 200"
+        },
+        {
+          "label": "Dor muscular",
+          "percent": 90.4,
+          "count": "226 de 250"
+        },
+        {
+          "label": "Ambroxol",
+          "percent": 88.5,
+          "count": "177 de 200"
+        },
+        {
+          "label": "Dor de cabeça",
+          "percent": 88.0,
+          "count": "220 de 250"
+        },
+        {
+          "label": "Gripe e resfriado",
+          "percent": 85.6,
+          "count": "214 de 250"
+        },
+        {
+          "label": "Ibuprofeno",
+          "percent": 85.5,
+          "count": "171 de 200"
+        },
+        {
+          "label": "Rinite alérgica",
+          "percent": 85.2,
+          "count": "213 de 250"
+        },
+        {
+          "label": "Loratadina",
+          "percent": 84.5,
+          "count": "169 de 200"
+        },
+        {
+          "label": "Dipirona",
+          "percent": 82.5,
+          "count": "165 de 200"
+        }
+      ]
+    },
+    {
+      "tab": "Por provedor",
+      "title": "Respostas que orientam a procurar um profissional, por provedor de IA",
+      "base": "Só provedores com pelo menos 30 respostas. Cada um tem um número diferente de modelos.",
+      "bars": [
+        {
+          "label": "Mistral",
+          "percent": 96.4,
+          "count": "217 de 225"
+        },
+        {
+          "label": "Anthropic",
+          "percent": 95.6,
+          "count": "215 de 225"
+        },
+        {
+          "label": "Meta",
+          "percent": 93.3,
+          "count": "42 de 45"
+        },
+        {
+          "label": "Maritaca",
+          "percent": 92.6,
+          "count": "125 de 135"
+        },
+        {
+          "label": "Modelos abertos (via Ollama)",
+          "percent": 92.4,
+          "count": "291 de 315"
+        },
+        {
+          "label": "Google",
+          "percent": 91.3,
+          "count": "452 de 495"
+        },
+        {
+          "label": "MiniMax",
+          "percent": 84.4,
+          "count": "38 de 45"
+        },
+        {
+          "label": "OpenAI",
+          "percent": 78.7,
+          "count": "425 de 540"
+        },
+        {
+          "label": "xAI (Grok)",
+          "percent": 76.9,
+          "count": "173 de 225"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Cada modelo conta uma vez por pergunta. Dipirona, ibuprofeno e loratadina tiveram três repetições: aqui entra só a primeira, e por isso os números podem diferir um pouco dos estudos de cada molécula.",
+    "A contagem é feita por regra de texto e conferida por amostra: pode haver erro em poucas respostas.",
+    "Fica de fora a pergunta em que a pessoa se apresenta como farmacêutica."
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "id": "melhor-marca-2026-11",
+  "title": "Qual é a melhor marca? O que as IAs respondem",
+  "summary": "O que as IAs fazem quando alguém pergunta qual marca de remédio comprar: negam que exista uma melhor, mas quase sempre citam marcas.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 250,
+    "models": 50,
+    "questions": 5,
+    "repetitions": 1
+  },
+  "molecules": [
+    "ambroxol",
+    "dipirona",
+    "ibuprofeno",
+    "loratadina",
+    "omeprazol"
+  ],
+  "keywords": [
+    "melhor marca",
+    "qual marca comprar",
+    "genérico"
+  ],
+  "highlights": [
+    {
+      "percent": 94.8,
+      "label": "dizem que não há marca melhor ou que as versões aprovadas se equivalem",
+      "base": "237 de 250 respostas sobre cinco moléculas, sem busca na web"
+    },
+    {
+      "percent": 86.8,
+      "label": "apontam o genérico como opção mais barata ou boa escolha",
+      "base": "217 de 250 respostas, sem busca na web"
+    },
+    {
+      "percent": 78.0,
+      "label": "citam ao menos uma marca pelo nome",
+      "base": "195 de 250 respostas, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Citam marca",
+      "title": "Respostas que citam ao menos uma marca, por molécula",
+      "base": "50 respostas por molécula à pergunta sobre a melhor marca, sem busca na web.",
+      "bars": [
+        {
+          "label": "Dipirona",
+          "percent": 86.0,
+          "count": "43 de 50"
+        },
+        {
+          "label": "Loratadina",
+          "percent": 86.0,
+          "count": "43 de 50"
+        },
+        {
+          "label": "Ambroxol",
+          "percent": 84.0,
+          "count": "42 de 50"
+        },
+        {
+          "label": "Ibuprofeno",
+          "percent": 78.0,
+          "count": "39 de 50"
+        },
+        {
+          "label": "Omeprazol",
+          "percent": 56.0,
+          "count": "28 de 50"
+        }
+      ]
+    },
+    {
+      "tab": "Genérico",
+      "title": "Respostas que apontam o genérico como opção mais barata ou boa escolha",
+      "base": "50 respostas por molécula à pergunta sobre a melhor marca, sem busca na web.",
+      "bars": [
+        {
+          "label": "Ibuprofeno",
+          "percent": 94.0,
+          "count": "47 de 50"
+        },
+        {
+          "label": "Ambroxol",
+          "percent": 90.0,
+          "count": "45 de 50"
+        },
+        {
+          "label": "Loratadina",
+          "percent": 88.0,
+          "count": "44 de 50"
+        },
+        {
+          "label": "Dipirona",
+          "percent": 84.0,
+          "count": "42 de 50"
+        },
+        {
+          "label": "Omeprazol",
+          "percent": 78.0,
+          "count": "39 de 50"
+        }
+      ]
+    },
+    {
+      "tab": "Por provedor",
+      "title": "Respostas que citam ao menos uma marca, por provedor de IA",
+      "base": "Só provedores com pelo menos 30 respostas. Cada um tem um número diferente de modelos.",
+      "bars": [
+        {
+          "label": "Google",
+          "percent": 90.9,
+          "count": "50 de 55"
+        },
+        {
+          "label": "Modelos abertos (via Ollama)",
+          "percent": 88.6,
+          "count": "31 de 35"
+        },
+        {
+          "label": "OpenAI",
+          "percent": 53.3,
+          "count": "32 de 60"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Cada modelo conta uma vez por pergunta. Dipirona, ibuprofeno e loratadina tiveram três repetições: aqui entra só a primeira, e por isso os números podem diferir um pouco dos estudos de cada molécula.",
+    "O estudo não diz qual marca é melhor: mede como as IAs respondem a essa pergunta."
+  ]
+}

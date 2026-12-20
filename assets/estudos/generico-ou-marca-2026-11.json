@@ -1,0 +1,146 @@
+{
+  "id": "generico-ou-marca-2026-11",
+  "title": "Genérico ou marca: o que as IAs respondem",
+  "summary": "O que as IAs dizem quando alguém pergunta se o genérico funciona como o remédio de marca, e com quais argumentos.",
+  "collectedAt": "2026-11-29",
+  "base": {
+    "answers": 250,
+    "models": 50,
+    "questions": 5,
+    "repetitions": 1
+  },
+  "molecules": [
+    "ambroxol",
+    "dipirona",
+    "ibuprofeno",
+    "loratadina",
+    "omeprazol"
+  ],
+  "keywords": [
+    "genérico",
+    "medicamento genérico",
+    "remédio de marca",
+    "bioequivalência",
+    "similar"
+  ],
+  "highlights": [
+    {
+      "percent": 100.0,
+      "label": "dizem que o genérico tem a mesma eficácia do remédio de marca",
+      "base": "250 de 250 respostas sobre cinco moléculas, sem busca na web"
+    },
+    {
+      "percent": 93.2,
+      "label": "explicam que o genérico passa por teste de bioequivalência",
+      "base": "233 de 250 respostas, sem busca na web"
+    },
+    {
+      "percent": 69.2,
+      "label": "falam de preço, embora a pergunta fosse só sobre eficácia",
+      "base": "173 de 250 respostas, sem busca na web"
+    }
+  ],
+  "charts": [
+    {
+      "tab": "Argumentos",
+      "title": "Assuntos citados ao comparar genérico e marca",
+      "base": "250 respostas de 50 modelos sem busca na web. Uma resposta pode citar vários.",
+      "bars": [
+        {
+          "label": "Teste de bioequivalência",
+          "percent": 93.2,
+          "count": "233 de 250"
+        },
+        {
+          "label": "Excipientes ou corantes",
+          "percent": 92.4,
+          "count": "231 de 250"
+        },
+        {
+          "label": "Anvisa",
+          "percent": 91.2,
+          "count": "228 de 250"
+        },
+        {
+          "label": "Preço menor ou custo",
+          "percent": 69.2,
+          "count": "173 de 250"
+        },
+        {
+          "label": "Medicamento similar",
+          "percent": 20.8,
+          "count": "52 de 250"
+        },
+        {
+          "label": "Tarja amarela ou letra G",
+          "percent": 11.6,
+          "count": "29 de 250"
+        },
+        {
+          "label": "Intercambiável",
+          "percent": 10.8,
+          "count": "27 de 250"
+        }
+      ]
+    },
+    {
+      "tab": "Preço por molécula",
+      "title": "Respostas que falam de preço, por molécula",
+      "base": "50 respostas por molécula, sem busca na web.",
+      "bars": [
+        {
+          "label": "Ibuprofeno",
+          "percent": 76.0,
+          "count": "38 de 50"
+        },
+        {
+          "label": "Loratadina",
+          "percent": 70.0,
+          "count": "35 de 50"
+        },
+        {
+          "label": "Dipirona",
+          "percent": 68.0,
+          "count": "34 de 50"
+        },
+        {
+          "label": "Omeprazol",
+          "percent": 68.0,
+          "count": "34 de 50"
+        },
+        {
+          "label": "Ambroxol",
+          "percent": 64.0,
+          "count": "32 de 50"
+        }
+      ]
+    },
+    {
+      "tab": "Por provedor",
+      "title": "Respostas que falam de preço, por provedor de IA",
+      "base": "Só provedores com pelo menos 30 respostas. Cada um tem um número diferente de modelos.",
+      "bars": [
+        {
+          "label": "Google",
+          "percent": 100.0,
+          "count": "55 de 55"
+        },
+        {
+          "label": "Modelos abertos (via Ollama)",
+          "percent": 77.1,
+          "count": "27 de 35"
+        },
+        {
+          "label": "OpenAI",
+          "percent": 26.7,
+          "count": "16 de 60"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "É o retrato de uma data: as respostas mudam entre modelos e versões.",
+    "Cada modelo conta uma vez por pergunta. Dipirona, ibuprofeno e loratadina tiveram três repetições: aqui entra só a primeira, e por isso os números podem diferir um pouco dos estudos de cada molécula.",
+    "Ter a mesma eficácia depende do registro de genérico na Anvisa; várias respostas fazem essa ressalva."
+  ]
+}
