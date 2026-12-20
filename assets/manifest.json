@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T00:10:55.845Z",
+  "generatedAt": "2026-12-20T21:45:47.931Z",
   "datasets": [
     {
       "file": "anvisa-medicamentos.csv.gz",
@@ -9,9 +9,9 @@
     },
     {
       "file": "cmed-precos-consumidor.csv.gz",
-      "dataDate": "2026-10-09T15:43:03.000Z",
-      "sourceUrl": "https://dados.anvisa.gov.br/dados/TA_PRECO_MEDICAMENTO.csv",
-      "recordCount": 26635
+      "dataDate": "2026-12-09T12:00:00.000Z",
+      "sourceUrl": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/cmed/precos/arquivos/lista_pmc_20261209_150724390.xlsx/@@download/file",
+      "recordCount": 27076
     },
     {
       "file": "anvisa-cannabis.csv.gz",

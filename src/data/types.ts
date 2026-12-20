@@ -30,8 +30,11 @@ export interface MedicationPrice {
   laboratory: string;
   /** Nove primeiros dígitos, que identificam o produto na base de medicamentos */
   registrationNumber: string;
+  /** Número completo da apresentação, como está na lista (13 dígitos) */
+  presentationCode: string;
   presentation: string;
-  ean?: string;
+  /** Códigos de barras da apresentação (EAN 1, 2 e 3 da lista) */
+  eans: string[];
   category: string;
   tarja?: string;
   /** Uso restrito a hospitais e clínicas: não tem preço ao consumidor */

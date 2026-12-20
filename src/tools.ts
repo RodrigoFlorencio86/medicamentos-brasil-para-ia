@@ -6,6 +6,7 @@ import { ROUTES, routeLabel, type Route } from './data/leaflet-routes.js';
 import { AUDIENCES, leafletProducts, leaflets, readLeaflet, searchLeaflets, SECTIONS, sectionLabel, splitSections, type Audience, type Leaflet, type LeafletProduct } from './data/leaflets.js';
 import { datasetStatus, waitForDataset, type DatasetKey } from './data/loader.js';
 import { priceStore } from './data/price-store.js';
+import { CMED_PAGE } from './sources/cmed.js';
 import { medicationStore } from './data/store.js';
 import { supplementsStore } from './data/supplements-store.js';
 import { ICMS_RATES, type IcmsRate, type Medication, type MedicationPrice, type RateTable } from './data/types.js';
@@ -101,8 +102,93 @@ function presentationLines(p: MedicationPrice, rate?: IcmsRate): string[] {
   else lines.push(`  - PMC (preço máximo ao consumidor) por ICMS: ${pmc || 'não publicado'}`);
   if (pf) lines.push(`  - PF (preço fábrica) por ICMS: ${pf}`);
   if (p.tarja) lines.push(`  - ${p.tarja}`);
-  if (p.ean) lines.push(`  - EAN: ${p.ean}`);
+  if (p.presentationCode.length === 13) lines.push(`  - Número da apresentação: ${p.presentationCode}`);
+  if (p.eans.length > 0) lines.push(`  - Código de barras (EAN): ${p.eans.join(', ')}`);
   return lines;
+}
+
+// ------------------------------------------------------------
+// Números de registro e códigos de barras
+// ------------------------------------------------------------
+
+/** A Anvisa informa quem é dono do registro; quem fabrica pode ser outra empresa. */
+const HOLDER_NOTE =
+  'A Anvisa informa a empresa titular do registro (a detentora). Quem fabrica pode ser outra empresa: isso está nos dizeres legais da bula e da embalagem.';
+const MEDICATIONS_SEARCH = 'https://consultas.anvisa.gov.br/#/medicamentos/';
+
+const pricesDate = () => {
+  const { meta } = datasetStatus('prices');
+  return meta ? ` de ${formatDateBR(meta.dataDate)}` : '';
+};
+
+/**
+ * O que um número informado identifica. O registro tem 9 dígitos (produto) ou 13
+ * (apresentação, como vem na embalagem); a base de registros da Anvisa só tem os 9.
+ * A apresentação só é confirmada quando o número completo está na lista da CMED.
+ */
+interface CodeLookup {
+  digits: string;
+  kind: 'produto' | 'apresentacao' | 'ean' | 'invalido';
+  med?: Medication;
+  /** Linhas da lista da CMED com esse número completo ou esse código de barras */
+  rows: MedicationPrice[];
+}
+
+function lookupCode(input: string): CodeLookup {
+  const digits = input.replace(/\D/g, '');
+  if (digits.length === 9) return { digits, kind: 'produto', med: medicationStore.getByRegistration(digits), rows: [] };
+  if (digits.length !== 13) return { digits, kind: 'invalido', rows: [] };
+  const byPresentation = priceStore.getByPresentation(digits);
+  if (byPresentation.length > 0) return { digits, kind: 'apresentacao', med: medicationStore.getByRegistration(digits), rows: byPresentation };
+  const byEan = priceStore.getByEan(digits);
+  if (byEan.length > 0) return { digits, kind: 'ean', med: medicationStore.getByRegistration(byEan[0].registrationNumber), rows: byEan };
+  // Registro de medicamento começa com 1; código de barras do Brasil, com 789 ou 790.
+  if (digits.startsWith('1')) return { digits, kind: 'apresentacao', med: medicationStore.getByRegistration(digits), rows: [] };
+  return { digits, kind: 'ean', rows: [] };
+}
+
+const describeRow = (p: MedicationPrice) => `${p.productRaw} ${p.presentation}${p.eans.length ? `, código de barras ${p.eans.join(', ')}` : ''}`;
+
+/** O que foi e o que não foi conferido, dito antes da ficha. */
+function codeNotes(code: CodeLookup): string[] {
+  const list = `lista de preços da CMED${pricesDate()}`;
+  if (code.kind === 'apresentacao' && code.rows.length > 0) {
+    return [`**Apresentação ${code.digits}:** consta na ${list}: ${code.rows.map(describeRow).join('; ')}. A lista confirma o preço publicado para esta apresentação, não que ela esteja à venda.`];
+  }
+  if (code.kind === 'apresentacao') {
+    return [`**Conferido só o registro do produto** (os 9 primeiros dígitos, ${code.digits.slice(0, 9)}). Os 4 últimos (${code.digits.slice(9)}) identificam a apresentação e não foram confirmados: o número ${code.digits} não está na ${list}, e a base de registros da Anvisa não traz as apresentações. Confira a apresentação em ${MEDICATIONS_SEARCH}`];
+  }
+  if (code.kind === 'ean' && code.rows.length > 0) {
+    const codes = [...new Set(code.rows.map(r => r.presentationCode))];
+    return [codes.length === 1
+      ? `**Código de barras ${code.digits}:** na ${list}, é da apresentação ${codes[0]} (${code.rows[0].productRaw} ${code.rows[0].presentation}).`
+      : `**Código de barras ${code.digits}:** na ${list}, aparece em ${codes.length} apresentações diferentes: ${code.rows.map(r => `${r.presentationCode} (${r.productRaw} ${r.presentation})`).join('; ')}. Confirme com a embalagem qual é a certa.`];
+  }
+  return [];
+}
+
+function codeNotFound(input: string, code: CodeLookup): string {
+  if (code.kind === 'invalido') {
+    return `"${input}" tem ${code.digits.length} dígitos. O registro de medicamento tem 9 (produto) ou 13 (apresentação, como vem na embalagem), e o código de barras tem 13. Confira o número.`;
+  }
+  if (code.kind === 'ean') {
+    return `O código de barras ${code.digits} não está na lista de preços da CMED${pricesDate()}. Isso não prova que o produto não existe: procure pelo nome ou pelo número de registro da embalagem.`;
+  }
+  return `Registro "${input}" não encontrado na base de medicamentos.\n\nConfira em ${MEDICATIONS_SEARCH}. Suplementos e produtos de cannabis têm ferramentas próprias.`;
+}
+
+/** Vários produtos atendem ao nome: lista e pede para a pessoa escolher, sem escolher por ela. */
+function medicationChoice(query: string, found: Medication[]): string {
+  const MAX = 15;
+  const sorted = [...found].sort((a, b) => Number(b.registrationStatus === 'VALIDO') - Number(a.registrationStatus === 'VALIDO'));
+  const active = found.filter(m => m.registrationStatus === 'VALIDO').length;
+  return [
+    `## "${query}": é preciso escolher o produto`,
+    `Há **${found.length} registros** que atendem a esta busca (${active} ativos). Cada um tem titular, apresentações e preços próprios, por isso nenhuma ficha foi mostrada ainda.`,
+    numbered(sorted.slice(0, MAX).map(m => `${m.nameRaw} (${m.manufacturerRaw}), registro ${registration(m)}: ${statusLabel(m)}`)),
+    ...(found.length > MAX ? [`E mais ${found.length - MAX}. Para ver todos, use \`search_medications\`.`] : []),
+    '**Antes de continuar, pergunte à pessoa qual é o produto dela:** a marca, a empresa ou o número de registro que está na embalagem. Não escolha por ela. Depois repita a consulta com `registration_number`.',
+  ].join('\n\n');
 }
 
 // ------------------------------------------------------------
@@ -260,11 +346,11 @@ export const TOOLS: ToolDef[] = [
     name: 'search_medications',
     title: 'Buscar medicamentos',
     description:
-      'Busca medicamentos registrados na Anvisa por nome comercial ou princípio ativo. Retorna nome, fabricante, categoria regulatória, princípio ativo, número e situação do registro. A base não informa indicação: não busque por doença.',
+      'Busca medicamentos registrados na Anvisa por nome comercial ou princípio ativo. Retorna nome, empresa titular do registro, categoria regulatória, princípio ativo, número e situação do registro. A base não informa indicação: não busque por doença.',
     input: z.object({
       query: text('Nome do medicamento ou princípio ativo'),
       type: z.enum(['GENERICO', 'SIMILAR', 'NOVO', 'BIOLOGICO', 'FITOTERAPICO', 'OTHER']).optional().describe('Categoria regulatória'),
-      manufacturer: text('Nome, ou parte do nome, do fabricante').optional(),
+      manufacturer: text('Nome, ou parte do nome, da empresa titular do registro').optional(),
       active_only: z.boolean().default(false).describe('Só registros ativos'),
       limit: limit(100, 10),
       offset,
@@ -278,7 +364,7 @@ export const TOOLS: ToolDef[] = [
         && (!active_only || m.registrationStatus === 'VALIDO'));
       if (found.length === 0) return `Nenhum medicamento encontrado para "${query}".`;
       return page(found, limit, offset, `resultado(s) para "${query}"`, shown => numbered(shown.map(m =>
-        `**${m.nameRaw}**\n   - Fabricante: ${m.manufacturerRaw}\n   - Categoria: ${m.categoryRaw || 'N/D'}\n   - Princípio(s) ativo(s): ${m.activeIngredientsRaw || 'N/D'}\n   - Registro: ${registration(m)} (${statusLabel(m)})`,
+        `**${m.nameRaw}**\n   - Titular do registro: ${m.manufacturerRaw}\n   - Categoria: ${m.categoryRaw || 'N/D'}\n   - Princípio(s) ativo(s): ${m.activeIngredientsRaw || 'N/D'}\n   - Registro: ${registration(m)} (${statusLabel(m)})`,
       ), '\n\n', offset));
     },
   }),
@@ -287,19 +373,28 @@ export const TOOLS: ToolDef[] = [
     name: 'check_medication_list',
     title: 'Conferir lista de medicamentos',
     description:
-      'Confere de uma vez até 50 nomes comerciais, princípios ativos ou números de registro na base de medicamentos da Anvisa. Para cada um, mostra quantos registros ativos e inativos existem, os princípios ativos e os fabricantes com registro ativo. Use para cruzar uma lista em vez de buscar nome por nome.',
+      'Confere de uma vez até 50 nomes comerciais, princípios ativos, números de registro (9 ou 13 dígitos) ou códigos de barras na base de medicamentos da Anvisa. Para cada um, mostra quantos registros ativos e inativos existem, os princípios ativos e as empresas titulares com registro ativo. Num número de 13 dígitos, diz se a apresentação foi confirmada ou se só o registro do produto foi conferido. Use para cruzar uma lista em vez de buscar nome por nome.',
     input: z.object({
-      items: z.array(text('Nome comercial, princípio ativo ou número de registro')).min(1).max(50).describe('Lista a conferir'),
+      items: z.array(text('Nome comercial, princípio ativo, número de registro ou código de barras')).min(1).max(50).describe('Lista a conferir'),
     }),
-    datasets: ['medications'],
+    datasets: ['medications', 'prices'],
     run({ items }) {
       const cell = (names: string[]) => {
         const unique = [...new Set(names.filter(Boolean))];
         return unique.length === 0 ? '-' : unique.slice(0, 3).join('; ').replaceAll('|', '/') + (unique.length > 3 ? ` e mais ${unique.length - 3}` : '');
       };
       const missing: string[] = [];
+      let partial = false;
+      const byCode = (item: string) => {
+        const code = lookupCode(item);
+        if (code.kind === 'invalido') return { by: '', found: [] as Medication[] };
+        const confirmed = code.rows.length > 0;
+        partial ||= code.kind === 'apresentacao' && !confirmed;
+        const by = { produto: 'registro do produto', apresentacao: confirmed ? 'apresentação, na CMED' : 'registro do produto; apresentação não confirmada', ean: 'código de barras, na CMED', invalido: '' }[code.kind];
+        return { by, found: code.med ? [code.med] : [] };
+      };
       const rows = [...new Map(items.map(i => [normalize(i), i])).values()].flatMap(item => {
-        const { by, found } = medicationStore.match(item);
+        const { by, found } = /^[\d.\-/\s]+$/.test(item) && item.replace(/\D/g, '').length >= 9 ? byCode(item) : medicationStore.match(item);
         if (found.length === 0) { missing.push(item); return []; }
         const active = found.filter(m => m.registrationStatus === 'VALIDO');
         const shown = active.length > 0 ? active : found;
@@ -308,10 +403,12 @@ export const TOOLS: ToolDef[] = [
       return [
         `**${rows.length} de ${rows.length + missing.length} item(ns) encontrados na base da Anvisa:**`,
         ...(rows.length > 0
-          ? ['| Item | Achado em | Registros ativos | Inativos | Princípios ativos | Fabricantes com registro ativo |\n|---|---|---|---|---|---|\n' + rows.join('\n')]
+          ? ['| Item | Achado em | Registros ativos | Inativos | Princípios ativos | Titulares com registro ativo |\n|---|---|---|---|---|---|\n' + rows.join('\n')]
           : []),
         ...(missing.length > 0 ? [`**Sem resultado com essa grafia:** ${missing.join(', ')}. Isso não prova que o produto não existe: confira a grafia, ou se ele é suplemento, cosmético ou produto para a saúde.`] : []),
         'O nome precisa aparecer inteiro no produto ou no princípio ativo, então a contagem inclui versões e associações.',
+        ...(partial ? [`"Apresentação não confirmada": o número de 13 dígitos não está na lista de preços da CMED${pricesDate()}, então só o registro do produto (os 9 primeiros dígitos) foi conferido.`] : []),
+        HOLDER_NOTE,
       ].join('\n\n');
     },
   }),
@@ -320,44 +417,59 @@ export const TOOLS: ToolDef[] = [
     name: 'get_medication_details',
     title: 'Ver ficha do medicamento',
     description:
-      'Retorna a ficha de um medicamento na Anvisa: fabricante, CNPJ, princípios ativos, classe terapêutica, situação e vencimento do registro, com os preços da CMED quando existirem. Informe o número de registro para uma busca exata.',
+      'Retorna a ficha de um medicamento na Anvisa: empresa titular do registro, CNPJ, princípios ativos, classe terapêutica, situação e vencimento do registro, com os preços da CMED quando existirem. '
+      + 'Informe o número de registro (9 ou 13 dígitos) ou o código de barras para uma busca exata. Quando vários produtos atendem ao nome, lista os registros e não mostra ficha: pergunte à pessoa qual é o dela e não escolha por conta própria.',
     input: z.object({
       name: text('Nome do medicamento').optional(),
-      registration_number: text('Número de registro na Anvisa, com 9 ou 13 dígitos').optional(),
+      registration_number: text('Número de registro na Anvisa, com 9 ou 13 dígitos, ou código de barras da embalagem').optional(),
     }),
     datasets: ['medications', 'prices'],
     run({ name, registration_number }) {
       if (!name && !registration_number) return 'Informe name ou registration_number.';
-      const matches = registration_number
-        ? [medicationStore.getByRegistration(registration_number)].filter(m => m !== undefined)
-        : medicationStore.search(name!, Infinity);
-      const med = matches[0];
-      if (!med) return `Medicamento "${registration_number ?? name}" não encontrado na base da Anvisa.`;
+      const notes: string[] = [];
+      let med: Medication | undefined;
+      let others = 0;
+      if (registration_number) {
+        const code = lookupCode(registration_number);
+        med = code.med;
+        if (!med) return codeNotFound(registration_number, code);
+        notes.push(...codeNotes(code));
+      } else {
+        const all = medicationStore.search(name!, Infinity);
+        if (all.length === 0) return `Medicamento "${name}" não encontrado na base da Anvisa.`;
+        const exact = all.filter(m => m.name === normalize(name!));
+        const pool = exact.length > 0 ? exact : all;
+        const active = pool.filter(m => m.registrationStatus === 'VALIDO');
+        if (pool.length === 1) med = pool[0];
+        else if (exact.length > 0 && active.length === 1) {
+          med = active[0];
+          others = pool.length - 1;
+        } else return medicationChoice(name!, pool);
+      }
 
-      const sameName = matches.filter(m => m !== med && m.name === med.name && m.registrationStatus === 'VALIDO');
       const lines = [
         `## ${med.nameRaw}`,
         '',
-        `- **Fabricante:** ${med.manufacturerRaw || 'N/D'}`,
+        ...notes.flatMap(n => [n, '']),
+        `- **Titular do registro:** ${med.manufacturerRaw || 'N/D'}`,
         `- **CNPJ:** ${med.manufacturerCnpj || 'N/D'}`,
         `- **Categoria:** ${med.categoryRaw || 'N/D'}`,
         `- **Princípio(s) ativo(s):** ${med.activeIngredientsRaw || 'N/D'}`,
         `- **Classe terapêutica:** ${med.therapeuticClass || 'N/D'}`,
-        `- **Registro:** ${registration(med)}`,
+        `- **Registro do produto:** ${registration(med)}`,
         `- **Situação:** ${statusLabel(med)}`,
         `- **Vencimento do registro:** ${formatMonthYear(med.registrationExpiry)}`,
         `- **Processo:** ${med.processNumber || 'N/D'}`,
       ];
-      if (sameName.length > 0) {
-        lines.push('', `Há mais ${sameName.length} registro(s) ativo(s) com o mesmo nome, de outros fabricantes ou versões. Use \`search_medications\` para ver todos.`);
-      }
+      if (others > 0) lines.push('', `Há também ${others} registro(s) inativo(s) com o mesmo nome. Use \`search_medications\` para ver todos.`);
       const prices = med.registrationNumber ? priceStore.getByRegistration(med.registrationNumber) : [];
-      lines.push('', '### Preços CMED');
-      if (prices.length === 0) lines.push('Sem preço na lista da CMED para este registro.');
+      lines.push('', `### Preços na lista da CMED${pricesDate()}`);
+      if (prices.length === 0) lines.push('Sem preço na lista da CMED para este registro. Isso não quer dizer que o produto saiu do mercado.');
       else {
         for (const p of prices.slice(0, 5)) lines.push(...presentationLines(p));
         if (prices.length > 5) lines.push(`- *... e mais ${prices.length - 5} apresentação(ões). Use \`check_price\` para filtrar.*`);
       }
+      lines.push('', HOLDER_NOTE);
       return lines.join('\n');
     },
   }),
@@ -449,11 +561,11 @@ export const TOOLS: ToolDef[] = [
 
   tool({
     name: 'list_manufacturers',
-    title: 'Listar fabricantes de medicamentos',
-    description: 'Lista, em ordem alfabética, os detentores de registro de medicamentos na Anvisa, com a contagem de produtos.',
+    title: 'Listar empresas com registro de medicamentos',
+    description: 'Lista, em ordem alfabética, as empresas titulares (detentoras) de registro de medicamentos na Anvisa, com a contagem de produtos. A titular nem sempre é quem fabrica.',
     input: z.object({
-      filter: text('Parte do nome do fabricante').optional(),
-      active_only: z.boolean().default(true).describe('Só fabricantes com registro ativo'),
+      filter: text('Parte do nome da empresa').optional(),
+      active_only: z.boolean().default(true).describe('Só empresas com registro ativo'),
       limit: limit(500, 50),
       offset,
     }),
@@ -461,18 +573,18 @@ export const TOOLS: ToolDef[] = [
     run({ filter, active_only, limit, offset }) {
       const wanted = filter && normalize(filter);
       const found = medicationStore.listManufacturers(active_only).filter(m => !wanted || m.name.includes(wanted));
-      if (found.length === 0) return 'Nenhum fabricante encontrado.';
-      return page(found, limit, offset, 'fabricante(s) de medicamentos', shown => numbered(shown.map(m =>
+      if (found.length === 0) return 'Nenhuma empresa encontrada.';
+      return page(found, limit, offset, 'empresa(s) titular(es) de registro de medicamentos', shown => numbered(shown.map(m =>
         `**${m.nameRaw}**: ${m.medicationCount} produto(s), ${m.activeCount} ativo(s)`), '\n', offset));
     },
   }),
 
   tool({
     name: 'get_manufacturer_medications',
-    title: 'Listar medicamentos de um fabricante',
-    description: 'Lista os medicamentos registrados na Anvisa por um fabricante, com categoria e situação do registro. Os ativos vêm primeiro.',
+    title: 'Listar medicamentos de uma empresa',
+    description: 'Lista os medicamentos cujo registro na Anvisa pertence a uma empresa (a titular, que nem sempre é quem fabrica), com categoria e situação do registro. Os ativos vêm primeiro. Um nome pode corresponder a mais de uma razão social: elas aparecem em cada linha.',
     input: z.object({
-      manufacturer_name: text('Nome do fabricante ou laboratório'),
+      manufacturer_name: text('Nome da empresa ou do laboratório'),
       active_only: z.boolean().default(false).describe('Só registros ativos'),
       limit: limit(100, 20),
       offset,
@@ -480,9 +592,9 @@ export const TOOLS: ToolDef[] = [
     datasets: ['medications'],
     run({ manufacturer_name, active_only, limit, offset }) {
       const found = medicationStore.getByManufacturer(manufacturer_name).filter(m => !active_only || m.registrationStatus === 'VALIDO');
-      if (found.length === 0) return `Nenhum medicamento encontrado para o fabricante "${manufacturer_name}".`;
+      if (found.length === 0) return `Nenhum medicamento encontrado para a empresa "${manufacturer_name}".`;
       return page(found, limit, offset, `medicamento(s) para "${manufacturer_name}"`, shown => numbered(shown.map(m =>
-        `**${m.nameRaw}** (${m.categoryRaw || 'N/D'}), ${m.manufacturerRaw}: ${statusLabel(m)}`), '\n', offset));
+        `**${m.nameRaw}** (${m.categoryRaw || 'N/D'}), ${m.manufacturerRaw}, registro ${registration(m)}: ${statusLabel(m)}`), '\n', offset));
     },
   }),
 
@@ -501,7 +613,7 @@ export const TOOLS: ToolDef[] = [
       const found = medicationStore.listGenerics(active_ingredient).filter(m => !active_only || m.registrationStatus === 'VALIDO');
       if (found.length === 0) return `Nenhum genérico encontrado${active_ingredient ? ` com "${active_ingredient}"` : ''}.`;
       return page(found, limit, offset, `genérico(s)${active_ingredient ? ` com "${active_ingredient}"` : ''}`, shown => numbered(shown.map(m =>
-        `**${m.nameRaw}**, ${m.manufacturerRaw}: ${m.activeIngredientsRaw || 'N/D'} (${statusLabel(m)})`), '\n', offset));
+        `**${m.nameRaw}**, ${m.manufacturerRaw}: ${m.activeIngredientsRaw || 'N/D'}, registro ${registration(m)} (${statusLabel(m)})`), '\n', offset));
     },
   }),
 
@@ -537,7 +649,7 @@ export const TOOLS: ToolDef[] = [
     name: 'check_price',
     title: 'Consultar preço máximo (CMED)',
     description:
-      'Consulta os preços máximos legais da CMED por apresentação: PMC (preço máximo ao consumidor) e PF (preço fábrica), por alíquota de ICMS. A alíquota depende do estado e do produto, e a tabela não faz essa ligação: se a pessoa citar o estado, mostre a faixa e diga que a alíquota precisa ser confirmada.',
+      'Consulta os preços máximos legais da CMED por apresentação: PMC (preço máximo ao consumidor) e PF (preço fábrica), por alíquota de ICMS. A alíquota depende do estado e do produto, e a tabela não faz essa ligação: se a pessoa citar o estado, mostre a faixa e diga que a alíquota precisa ser confirmada. A lista diz o preço máximo publicado, não se o produto está à venda.',
     input: z.object({
       medication_name: text('Nome do medicamento ou substância, sem a dose'),
       presentation: text('Filtro pela apresentação, por exemplo "500 MG"').optional(),
@@ -567,25 +679,30 @@ export const TOOLS: ToolDef[] = [
   tool({
     name: 'check_anvisa_registration',
     title: 'Verificar registro na Anvisa',
-    description: 'Verifica pelo número de registro se um medicamento está ativo ou inativo na base da Anvisa, com produto, fabricante e vencimento. Aceita o número de 13 dígitos da embalagem.',
-    input: z.object({ registration_number: z.string().trim().min(5).max(50).describe('Número de registro, com ou sem pontos') }),
-    datasets: ['medications'],
+    description:
+      'Verifica pelo número de registro se um medicamento está ativo ou inativo na base da Anvisa, com produto, empresa titular e vencimento. '
+      + 'Aceita o registro do produto (9 dígitos), o da apresentação (13 dígitos, como vem na embalagem) e o código de barras. A base de registros só tem os 9 dígitos do produto: '
+      + 'a apresentação só é confirmada quando o número completo está na lista de preços da CMED, e a resposta diz o que foi e o que não foi conferido. Repita isso para a pessoa.',
+    input: z.object({ registration_number: z.string().trim().min(5).max(50).describe('Número de registro (9 ou 13 dígitos, com ou sem pontos) ou código de barras') }),
+    datasets: ['medications', 'prices'],
     run({ registration_number }) {
-      const med = medicationStore.getByRegistration(registration_number);
-      if (!med) {
-        return `Registro "${registration_number}" não encontrado na base de medicamentos.\n\nConfira em https://consultas.anvisa.gov.br/#/medicamentos/. Suplementos e produtos de cannabis têm ferramentas próprias.`;
-      }
+      const code = lookupCode(registration_number);
+      const med = code.med;
+      if (!med) return codeNotFound(registration_number, code);
       const expired = med.registrationExpiry && med.registrationExpiry < new Date() && med.registrationStatus === 'VALIDO';
       return [
-        `## Registro ${med.registrationNumber}: ${statusLabel(med)}`,
+        `## Registro do produto ${med.registrationNumber}: ${statusLabel(med)}`,
         '',
+        ...codeNotes(code).flatMap(n => [n, '']),
         `- **Produto:** ${med.nameRaw}`,
-        `- **Fabricante:** ${med.manufacturerRaw}`,
+        `- **Titular do registro:** ${med.manufacturerRaw}`,
         `- **CNPJ:** ${med.manufacturerCnpj || 'N/D'}`,
         `- **Categoria:** ${med.categoryRaw || 'N/D'}`,
         `- **Princípio(s) ativo(s):** ${med.activeIngredientsRaw || 'N/D'}`,
         `- **Vencimento:** ${formatMonthYear(med.registrationExpiry)}`,
         ...(expired ? ['', 'A data de vencimento já passou, mas a Anvisa mantém o registro como ativo nesta base.'] : []),
+        '',
+        HOLDER_NOTE,
       ].join('\n');
     },
   }),
@@ -662,7 +779,7 @@ export const TOOLS: ToolDef[] = [
         .filter(p => (!mfn || p.manufacturer.includes(mfn)) && (!active_only || p.registrationStatus === 'VALIDO'));
       if (found.length === 0) return 'Nenhum produto de cannabis encontrado com esses filtros.';
       return page(found, limit, offset, 'produto(s) de cannabis', shown => numbered(shown.map(p =>
-        `**${p.nameRaw}**\n   - Fabricante: ${p.manufacturerRaw} (CNPJ ${p.manufacturerCnpj || 'N/D'})\n   - Princípio ativo: ${p.activeIngredientRaw || 'N/D'}\n   - Registro: ${p.registrationNumber} (${p.registrationStatusRaw || 'N/D'})\n   - Vencimento: ${formatMonthYear(p.registrationExpiry)}`,
+        `**${p.nameRaw}**\n   - Empresa: ${p.manufacturerRaw} (CNPJ ${p.manufacturerCnpj || 'N/D'})\n   - Princípio ativo: ${p.activeIngredientRaw || 'N/D'}\n   - Registro: ${p.registrationNumber} (${p.registrationStatusRaw || 'N/D'})\n   - Vencimento: ${formatMonthYear(p.registrationExpiry)}`,
       ), '\n\n', offset));
     },
   }),
@@ -699,7 +816,7 @@ export const TOOLS: ToolDef[] = [
       if (found.length === 0) return `Nenhum suplemento encontrado para "${query}".`;
       return page(found, limit, offset, `suplemento(s) para "${query}"`, shown => numbered(shown.map(s => {
         const brands = s.brands.length > 0 ? `\n   - Marcas: ${s.brands.slice(0, 6).join(', ')}${s.brands.length > 6 ? '…' : ''}` : '';
-        return `**${truncate(s.nameRaw, 120)}**\n   - Fabricante: ${s.manufacturerRaw}${brands}\n   - Registro: ${s.registrationNumber} (${s.registrationStatusRaw || 'N/D'})`;
+        return `**${truncate(s.nameRaw, 120)}**\n   - Empresa: ${s.manufacturerRaw}${brands}\n   - Registro: ${s.registrationNumber} (${s.registrationStatusRaw || 'N/D'})`;
       }), '\n\n', offset));
     },
   }),
@@ -707,7 +824,7 @@ export const TOOLS: ToolDef[] = [
   tool({
     name: 'get_supplement_details',
     title: 'Ver ficha do suplemento',
-    description: 'Retorna a ficha de um suplemento alimentar na Anvisa: fabricante, marcas, situação, vencimento e as alegações declaradas no registro.',
+    description: 'Retorna a ficha de um suplemento alimentar na Anvisa: empresa, marcas, tipo de regularização, situação, vencimento e as alegações declaradas no registro. Quando vários produtos atendem ao nome, lista os cadastros e não mostra ficha: pergunte à pessoa qual é o dela e não escolha por conta própria.',
     input: z.object({
       registration_number: text('Número de registro ou notificação').optional(),
       name: text('Nome do produto').optional(),
@@ -715,14 +832,29 @@ export const TOOLS: ToolDef[] = [
     datasets: ['supplements'],
     run({ registration_number, name }) {
       if (!registration_number && !name) return 'Informe registration_number ou name.';
-      const supp = registration_number
-        ? supplementsStore.getByRegistration(registration_number)
-        : supplementsStore.search(name!, 1)[0];
+      let supp = registration_number ? supplementsStore.getByRegistration(registration_number) : undefined;
+      if (!registration_number) {
+        const all = supplementsStore.search(name!, Infinity);
+        const wanted = normalize(name!);
+        const exact = all.filter(x => x.name === wanted || x.brandsNormalized.includes(wanted));
+        const pool = exact.length > 0 ? exact : all;
+        if (pool.length > 1) {
+          const MAX = 15;
+          return [
+            `## "${name}": é preciso escolher o produto`,
+            `Há **${pool.length} cadastros** de suplemento que atendem a esta busca. Cada um tem empresa, marcas e alegações próprias, por isso nenhuma ficha foi mostrada ainda.`,
+            numbered(pool.slice(0, MAX).map(x => `${truncate(x.nameRaw, 100)} (${x.manufacturerRaw}), registro ${x.registrationNumber}: ${x.registrationStatusRaw || 'situação não informada'}`)),
+            ...(pool.length > MAX ? [`E mais ${pool.length - MAX}. Para ver todos, use \`search_supplements\`.`] : []),
+            '**Antes de continuar, pergunte à pessoa qual é o produto dela:** a marca, a empresa ou o número que está na embalagem. Não escolha por ela. Depois repita a consulta com `registration_number`.',
+          ].join('\n\n');
+        }
+        supp = pool[0];
+      }
       if (!supp) return `Suplemento "${registration_number ?? name}" não encontrado.`;
       const lines = [
         `## ${supp.nameRaw}`,
         '',
-        `- **Fabricante:** ${supp.manufacturerRaw}`,
+        `- **Empresa:** ${supp.manufacturerRaw}`,
         `- **CNPJ:** ${supp.manufacturerCnpj || 'N/D'}`,
         `- **Categoria:** ${supp.category}`,
         `- **Marcas:** ${truncate(supp.brands.join(', ') || 'N/D', 800)}`,
@@ -844,6 +976,17 @@ export const TOOLS: ToolDef[] = [
 
 const byName = new Map(TOOLS.map(t => [t.name, t]));
 
+/** A CMED publica uma lista por mês: passado esse prazo, a resposta avisa que pode haver uma mais nova. */
+export const PRICES_STALE_DAYS = 40;
+
+function staleWarning(datasets: DatasetKey[]): string {
+  const { meta } = datasetStatus('prices');
+  if (!datasets.includes('prices') || !meta) return '';
+  const days = Math.floor((Date.now() - Date.parse(meta.dataDate)) / 86_400_000);
+  if (days <= PRICES_STALE_DAYS) return '';
+  return `\n\n**Atenção:** a lista de preços da CMED usada aqui é de ${formatDateBR(meta.dataDate)}, de ${days} dias atrás. A CMED publica uma lista nova por mês: confira a edição em vigor em ${CMED_PAGE}.`;
+}
+
 const textResult = (message: string, isError?: boolean): ToolResult =>
   ({ content: [{ type: 'text', text: message }], ...(isError ? { isError } : {}) });
 
@@ -870,7 +1013,7 @@ export async function callTool(name: string, args: unknown): Promise<ToolResult 
       }
     }
     const output = def.run(args);
-    const result = textResult((typeof output === 'string' ? output : output.text) + sourceLine(def.datasets));
+    const result = textResult((typeof output === 'string' ? output : output.text) + staleWarning(def.datasets) + sourceLine(def.datasets));
     if (typeof output !== 'string') result.structuredContent = output.structured;
     log('ok');
     return result;

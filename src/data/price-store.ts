@@ -17,19 +17,39 @@ const compact = (s: string) => normalize(s).replace(/\s/g, '');
 export class PriceStore {
   private prices: MedicationPrice[] = [];
   private byRegistration = new Map<string, MedicationPrice[]>();
+  private byPresentation = new Map<string, MedicationPrice[]>();
+  private byEan = new Map<string, MedicationPrice[]>();
 
   load(prices: MedicationPrice[]): void {
     this.prices = prices;
     this.byRegistration = new Map();
-    for (const p of prices) {
-      const list = this.byRegistration.get(p.registrationNumber);
+    this.byPresentation = new Map();
+    this.byEan = new Map();
+    const add = (map: Map<string, MedicationPrice[]>, key: string, p: MedicationPrice) => {
+      if (!key) return;
+      const list = map.get(key);
       if (list) list.push(p);
-      else this.byRegistration.set(p.registrationNumber, [p]);
+      else map.set(key, [p]);
+    };
+    for (const p of prices) {
+      add(this.byRegistration, p.registrationNumber, p);
+      add(this.byPresentation, p.presentationCode, p);
+      for (const ean of p.eans) add(this.byEan, ean, p);
     }
   }
 
   getByRegistration(registrationNumber: string): MedicationPrice[] {
     return this.byRegistration.get(registrationNumber) ?? [];
+  }
+
+  /** Apresentação pelo número completo, de 13 dígitos. Pode haver mais de uma linha com o mesmo número. */
+  getByPresentation(code: string): MedicationPrice[] {
+    return this.byPresentation.get(code.replace(/\D/g, '')) ?? [];
+  }
+
+  /** Apresentação pelo código de barras, em qualquer uma das três colunas de EAN da lista. */
+  getByEan(ean: string): MedicationPrice[] {
+    return this.byEan.get(ean.replace(/\D/g, '')) ?? [];
   }
 
   /** Exige todas as palavras da busca no nome do produto ou na substância. */

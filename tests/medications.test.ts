@@ -57,7 +57,7 @@ describe('páginas e listas de medicamentos', () => {
     expect(text).toContain('| vick | nome | 1 | 0 | levomentol, cânfora | LAB B |');
     expect(text).toContain('| CANFORA | princípio ativo | 1 | 0 |');
     expect(text).toContain('| Dipirona | nome e princípio ativo | 120 | 110 |');
-    expect(text).toContain('| 1.2345.6789.001-1 | registro | 1 | 0 |');
+    expect(text).toContain('| 1.2345.6789.001-1 | registro do produto; apresentação não confirmada | 1 | 0 |');
     expect(text).toContain('**Sem resultado com essa grafia:** Nada|Aqui');
   });
 

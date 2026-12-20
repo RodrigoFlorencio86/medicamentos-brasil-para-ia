@@ -69,13 +69,20 @@ export interface CrossResult {
 /** Filtro que não existe na tabela: a mensagem diz o que existe. */
 export class CrossError extends Error {}
 
+/** Nome exato primeiro. Se o pedaço informado casa com mais de uma opção, pede para escolher em vez de pegar a primeira. */
 function pick<T>(what: string, query: string, options: readonly T[], label: (option: T) => string): T {
-  const found = options.find(o => normalize(label(o)) === normalize(query))
-    ?? options.find(o => ` ${normalize(label(o)).replace(/[^a-z0-9]+/g, ' ')} `.includes(` ${normalize(query).replace(/[^a-z0-9]+/g, ' ').trim()} `));
-  if (found === undefined) {
+  const exact = options.find(o => normalize(label(o)) === normalize(query));
+  if (exact !== undefined) return exact;
+  const words = (s: string) => ` ${normalize(s).replace(/[^a-z0-9]+/g, ' ').trim()} `;
+  const partial = options.filter(o => words(label(o)).includes(words(query)));
+  const labels = [...new Set(partial.map(label))];
+  if (labels.length > 1) {
+    throw new CrossError(`${what} "${query}" corresponde a ${labels.length} opções nesta tabela: ${labels.join(', ')}. Pergunte qual é e repita a consulta com o nome completo.`);
+  }
+  if (partial.length === 0) {
     throw new CrossError(`${what} "${query}" não está nesta tabela. Opções: ${[...new Set(options.map(label))].join(', ')}.`);
   }
-  return found;
+  return partial[0];
 }
 
 export function crossTable(table: StudyTable, query: CrossQuery): CrossResult {

@@ -3,9 +3,15 @@ import path from 'path';
 import zlib from 'zlib';
 import { ASSETS_DIR, DATA_DIR, RELEASE_BASE } from '../config.js';
 
-const DAY_MS = 24 * 60 * 60 * 1000;
+export const DAY_MS = 24 * 60 * 60 * 1000;
 const RELEASE_MAX_AGE_MS = 10 * DAY_MS;
 export const WEEK_MS = 7 * DAY_MS;
+
+/** Um arquivo a baixar e, quando a fonte informa, a data de publicação */
+export interface SourceFile {
+  url: string;
+  dataDate?: string;
+}
 
 export interface DatasetSpec<T> {
   /** Nome do arquivo em cache, na release e em assets/ (sem .gz) */
@@ -13,6 +19,10 @@ export interface DatasetSpec<T> {
   label: string;
   /** Endereços oficiais, em ordem. A Anvisa já moveu os arquivos entre a raiz e /dados/ mais de uma vez. */
   sourceUrls: string[];
+  /** Procura o endereço do arquivo mais novo antes dos fixos (a CMED muda o nome a cada lista) */
+  discover?: () => Promise<SourceFile[]>;
+  /** Converte o que foi baixado no texto guardado em cache. Padrão: tira linhas repetidas */
+  prepare?: (data: Buffer) => Buffer;
   /** Abaixo disso o arquivo é tratado como incompleto e descartado */
   minCount: number;
   maxAgeMs: number;
@@ -91,14 +101,23 @@ export function dedupeLines(data: Buffer): Buffer {
 /** Baixa da fonte oficial, tentando cada endereço conhecido. */
 export async function downloadOfficial<T>(spec: DatasetSpec<T>): Promise<Candidate & { url: string }> {
   const errors: string[] = [];
-  for (const url of spec.sourceUrls) {
+  const sources: SourceFile[] = [];
+  if (spec.discover) {
+    try {
+      sources.push(...await spec.discover());
+    } catch (err) {
+      errors.push((err as Error).message);
+    }
+  }
+  sources.push(...spec.sourceUrls.map(url => ({ url })));
+  for (const { url, dataDate } of sources) {
     try {
       const { data, lastModified } = await download(url);
       const now = new Date().toISOString();
       return {
         url,
-        data: dedupeLines(data),
-        meta: { origin: 'official', dataDate: lastModified ?? now, fetchedAt: now },
+        data: (spec.prepare ?? dedupeLines)(data),
+        meta: { origin: 'official', dataDate: dataDate ?? lastModified ?? now, fetchedAt: now },
       };
     } catch (err) {
       errors.push(`${url}: ${(err as Error).message}`);

@@ -27,9 +27,9 @@ Sem consultar nada, a IA responde com o que aprendeu no treinamento, e o mercado
 >
 > **Sua IA:** O preço máximo vai de **R$ 46,88 a R$ 380,89**, conforme o laboratório. São 11 genéricos nessa apresentação. Esse é o teto legal: a farmácia pode vender por menos.
 >
-> *Fonte: CMED/Anvisa, lista de preços ao consumidor (arquivo de 09/10/2026).*
+> *Fonte: CMED/Anvisa, lista de preços ao consumidor (arquivo de 09/12/2026).*
 
-O mesmo genérico, com um teto oito vezes maior de um laboratório para outro. Esse dado é público, mas está em uma planilha da CMED com mais de 26 mil apresentações. Aqui, basta perguntar.
+O mesmo genérico, com um teto oito vezes maior de um laboratório para outro. Esse dado é público, mas está em uma planilha da CMED com mais de 27 mil apresentações. Aqui, basta perguntar.
 
 > **Você:** O que a bula do Ozempic diz sobre o uso junto com varfarina?
 >
@@ -117,7 +117,7 @@ Em uma emergência, não espere a resposta de uma IA: ligue para o SAMU, 192, ou
 
 - **Dado oficial.** Registros, bulas, preços e códigos vêm da Anvisa, da CMED e do DATASUS. Só os estudos são nossos, e aparecem identificados.
 - **Fonte e data à vista.** As consultas às bases informam de onde veio o dado. As da Anvisa e da CMED trazem também a data do arquivo.
-- **Atualização automática.** O servidor procura dados novos quando a cópia local passa de 7 dias.
+- **Atualização automática.** O servidor procura dados novos quando a cópia local passa de 7 dias. A lista de preços é conferida todo dia, direto na página da CMED, e a resposta avisa quando a lista usada tem mais de 40 dias.
 - **Só leitura.** Nenhuma ferramenta altera nada, e não há login nem chave.
 - **O servidor não guarda a sua pergunta.** Ele anota só o nome da ferramenta, o resultado e o tempo.
 
@@ -126,7 +126,7 @@ Em uma emergência, não espere a resposta de uma IA: ligue para o SAMU, 192, ou
 | Base | Registros | Fonte |
 |---|---|---|
 | Medicamentos | 40.158 | Anvisa, dados abertos |
-| Preços máximos (apresentações) | 26.635 | CMED/Anvisa, lista de preços ao consumidor |
+| Preços máximos (apresentações) | 27.076 | CMED/Anvisa, lista de preços ao consumidor de 09/12/2026 |
 | Suplementos alimentares | 13.676 | Anvisa, dados abertos de alimentos |
 | Bulas em texto | 17.438 | Anvisa, Bulário Eletrônico |
 | Produtos de cannabis | 68 | Anvisa, dados abertos |
@@ -163,18 +163,18 @@ Você não precisa decorar nenhuma: a IA escolhe a certa a partir da pergunta.
 | Ferramenta | Para quê |
 |---|---|
 | `search_medications` | Buscar por nome ou princípio ativo |
-| `check_medication_list` | Conferir de uma vez até 50 nomes ou registros |
-| `get_medication_details` | Ficha do medicamento, com preços |
+| `check_medication_list` | Conferir de uma vez até 50 nomes, registros ou códigos de barras |
+| `get_medication_details` | Ficha do medicamento, com preços. Se o nome serve a vários registros, lista e pergunta qual é o seu |
 | `get_bula` | Seção da bula em texto extraído do PDF, com o aviso e o endereço do original. Se o nome serve a vários produtos, mostra quantos são, por via de uso, e pergunta qual é o seu |
-| `check_anvisa_registration` | Ver se um registro está ativo; aceita o número da embalagem |
+| `check_anvisa_registration` | Ver se um registro está ativo; aceita o número de 13 dígitos e o código de barras da embalagem, e diz o que foi e o que não foi conferido |
 | `check_price` | PMC e PF por apresentação e alíquota de ICMS |
 | `search_by_active_ingredient` | Medicamentos com um princípio ativo |
 | `list_generic_medications` | Genéricos |
-| `list_manufacturers` | Fabricantes de medicamentos |
-| `get_manufacturer_medications` | Medicamentos de um fabricante |
+| `list_manufacturers` | Empresas titulares de registro de medicamentos |
+| `get_manufacturer_medications` | Medicamentos de uma empresa titular |
 | `list_therapeutic_classes` | Classes terapêuticas |
 | `search_supplements` | Suplementos por nome ou marca |
-| `get_supplement_details` | Ficha do suplemento |
+| `get_supplement_details` | Ficha do suplemento. Se o nome serve a vários cadastros, lista e pergunta qual é o seu |
 | `list_supplement_manufacturers` | Fabricantes de suplementos |
 | `search_cannabis_products` | Produtos de cannabis |
 | `list_cannabis_manufacturers` | Empresas com produtos de cannabis |
@@ -190,7 +190,9 @@ As listas grandes vêm em páginas: a resposta diz quantos itens faltam e como p
 ## O que ele não faz
 
 - **Não indica remédio.** O servidor não relaciona doença a medicamento nem recomenda dose. Nada do que ele reproduz é recomendação de tratamento.
-- **Não escolhe a bula por você.** A mesma molécula pode ter comprimido, pomada e injetável de hospital, e cada produto tem a sua bula. Quando há mais de um, o servidor conta, separa por via de uso e pergunta antes de mostrar qualquer trecho. Produto restrito a hospitais aparece sempre identificado.
+- **Não escolhe o produto por você.** A mesma molécula pode ter comprimido, pomada e injetável de hospital, e cada produto tem a sua bula, a sua ficha e os seus preços. Quando há mais de um, o servidor conta, lista e pergunta antes de mostrar bula ou ficha. Produto restrito a hospitais aparece sempre identificado.
+- **Não confirma o que não conferiu.** A base de registros da Anvisa tem só os 9 primeiros dígitos, que identificam o produto. Os 4 últimos do número da embalagem identificam a apresentação e só são confirmados quando o número está na lista da CMED. A resposta diz qual dos dois casos é.
+- **Não diz quem fabrica.** A Anvisa informa a empresa titular do registro, que pode contratar outra para fabricar. O fabricante está nos dizeres legais da bula e da embalagem.
 - **Não substitui a bula original nem a consulta com um médico.** O texto das bulas é extraído do PDF por programa ([MarkItDown](https://github.com/microsoft/markitdown)) e pode ter erros ou trechos faltando. Toda resposta diz de qual bula veio, traz o endereço do original e repete esse aviso. Os textos ficam no servidor da GenSearch Me e não vêm no pacote: na instalação local, `get_bula` devolve só o endereço, a menos que `BULAS_DIR` aponte para uma pasta de textos.
 - **Não diz o preço da farmácia.** A CMED publica o teto legal por alíquota de ICMS, e não por estado. A alíquota depende do estado e do produto.
 - **Não garante que o produto está à venda.** Registro ativo quer dizer que a Anvisa autorizou, e não que ele já chegou às farmácias.
@@ -252,6 +254,8 @@ O MCP fica em `/mcp`, o estado das bases em `/health`, a política de privacidad
 
 ## Mudanças da versão 2
 
+- 2.0.2: a lista de preços vem da página da CMED, que publica a planilha do mês. O arquivo de dados abertos da Anvisa parou na lista de outubro e fica só de reserva.
+- 2.0.2: número de 13 dígitos e código de barras (as três colunas de EAN da CMED) são conferidos pela apresentação; ficha de medicamento e de suplemento pergunta antes de escolher; "titular do registro" no lugar de "fabricante"; filtro de modelo nos estudos pede o nome completo quando casa com mais de um.
 - Preços completos, com PMC e todas as alíquotas. A versão 1 lia só uma parte da tabela anterior da CMED.
 - `get_medications_by_condition` saiu: associava remédio a doença com dados de um site comercial, e errava.
 - `check_price` trocou `state` por `icms_rate` e ganhou `presentation`.
