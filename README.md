@@ -250,7 +250,7 @@ npm run start:http
 
 Ou com Docker, só para a própria máquina: `docker build -t saude-brasil .` e `docker run -p 127.0.0.1:3000:3000 saude-brasil`.
 
-O MCP fica em `/mcp`, o estado das bases em `/health`, a política de privacidade em `/privacidade` e os termos de uso em `/termos`. As variáveis estão em [.env.example](.env.example). O servidor registra só o nome da ferramenta, o resultado e o tempo, nunca o conteúdo da consulta. Veja a [política de privacidade](docs/privacidade.md).
+O MCP fica em `/mcp`, as páginas públicas dos estudos em `/estudos`, o estado das bases em `/health`, a política de privacidade em `/privacidade` e os termos de uso em `/termos`. As variáveis estão em [.env.example](.env.example). O servidor registra só o nome da ferramenta, o resultado e o tempo, nunca o conteúdo da consulta. Veja a [política de privacidade](docs/privacidade.md).
 
 ## Mudanças da versão 2
 

@@ -124,3 +124,49 @@ describe('limite de uso', () => {
     await new Promise(resolve => limited.close(resolve));
   });
 });
+
+describe('páginas públicas dos estudos', () => {
+  it('lista todos os estudos com link para cada um, sem script nem recurso de fora', async () => {
+    const res = await fetch(`${base}/estudos`);
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toContain('text/html');
+    expect(res.headers.get('content-security-policy')).toContain("default-src 'none'");
+    const html = await res.text();
+    const { studies } = await import('../src/studies/store.js');
+    for (const s of studies) expect(html).toContain(`href="/estudos/${s.id}"`);
+    expect(html).toContain('https://mcp.gensearch.me/mcp');
+    expect(html).not.toMatch(/<script(?! type="application\/ld\+json")|src="http|href="http[^"]*\.css/);
+    expect((await fetch(`${base}/estudos/`, { method: 'HEAD' })).status).toBe(200);
+    expect(await (await fetch(`${base}/`)).json()).toMatchObject({ studies: '/estudos' });
+  });
+
+  it('mostra o estudo com destaques, gráficos, limites, citação e dados para buscadores', async () => {
+    const html = await (await fetch(`${base}/estudos/dipirona-2026-11`)).text();
+    expect(html).toContain('<h1>Dipirona nas respostas das IAs</h1>');
+    expect(html).toContain('<span class="num">58,3%</span>');
+    expect(html).toContain('Mede o que as IAs respondem. Não avalia nem recomenda medicamentos.');
+    expect(html).toContain('“Dipirona nas respostas das IAs”, GenSearch Me, coleta de 29/11/2026, https://mcp.gensearch.me/estudos/dipirona-2026-11. Licença CC BY-NC 4.0.');
+    expect(html).toContain('<link rel="canonical" href="https://mcp.gensearch.me/estudos/dipirona-2026-11">');
+    expect(html).toContain('"@type":"Dataset"');
+    expect(html).not.toContain('noindex');
+  });
+
+  it('deixa o estudo GLP-1 fora dos buscadores, como no site, e fora do sitemap', async () => {
+    expect(await (await fetch(`${base}/estudos/canetas-glp-1-2026-12`)).text()).toContain('<meta name="robots" content="noindex">');
+    const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
+    expect(sitemap).toContain('<loc>https://mcp.gensearch.me/estudos/dipirona-2026-11</loc>');
+    expect(sitemap).not.toContain('canetas-glp-1');
+    const robots = await (await fetch(`${base}/robots.txt`)).text();
+    expect(robots).toContain('Disallow: /mcp');
+    expect(robots).toContain('Sitemap: https://mcp.gensearch.me/sitemap.xml');
+  });
+
+  it('responde 404 em página, sem guardar o endereço inventado', async () => {
+    const res = await fetch(`${base}/estudos/nao-existe<script>`);
+    expect(res.status).toBe(404);
+    const html = await res.text();
+    expect(html).toContain('Estudo não encontrado');
+    expect(html).not.toContain('<script>');
+    expect((await fetch(`${base}/estudos`, { method: 'POST' })).status).toBe(404);
+  });
+});

@@ -11,6 +11,7 @@ import { datasetStatus, loadAllData, scheduleRefreshes, type DatasetKey } from '
 import { policyPage, type PolicyDoc } from './privacy.js';
 import { RateLimiter } from './rate-limit.js';
 import { createServer } from './server.js';
+import { STUDIES_PATH, studyRoute } from './studies/pages.js';
 
 const MAX_BODY_BYTES = 64 * 1024;
 const DATASETS: DatasetKey[] = ['medications', 'prices', 'cannabis', 'supplements', 'cid10'];
@@ -116,6 +117,18 @@ function sendPolicyPage(doc: PolicyDoc, req: http.IncomingMessage, res: http.Ser
   res.end(req.method === 'HEAD' ? undefined : html);
 }
 
+function sendPage(page: NonNullable<ReturnType<typeof studyRoute>>, req: http.IncomingMessage, res: http.ServerResponse): void {
+  res.writeHead(page.status, {
+    'Content-Type': page.type,
+    'Content-Length': Buffer.byteLength(page.body),
+    'Cache-Control': 'public, max-age=300, no-transform',
+    'Content-Security-Policy': "default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+  });
+  res.end(req.method === 'HEAD' ? undefined : page.body);
+}
+
 export function createHttpServer(limits: RateLimits = DEFAULT_LIMITS): http.Server {
   const limiter = new RateLimiter(limits.perClient, limits.overall);
   const server = http.createServer((req, res) => {
@@ -128,8 +141,10 @@ export function createHttpServer(limits: RateLimits = DEFAULT_LIMITS): http.Serv
       }
       if (req.method === 'GET' && route === '/health') return sendJson(res, 200, health());
       if (req.method === 'GET' && route === '/') {
-        return sendJson(res, 200, { name: SERVER.TITLE, description: SERVER.DESCRIPTION, mcp: '/mcp', website: SERVER.WEBSITE, privacy: SERVER.PRIVACY_PATH, terms: SERVER.TERMS_PATH });
+        return sendJson(res, 200, { name: SERVER.TITLE, description: SERVER.DESCRIPTION, mcp: '/mcp', website: SERVER.WEBSITE, studies: STUDIES_PATH, privacy: SERVER.PRIVACY_PATH, terms: SERVER.TERMS_PATH });
       }
+      const page = (req.method === 'GET' || req.method === 'HEAD') && studyRoute(route);
+      if (page) return sendPage(page, req, res);
       const policy = POLICY_ROUTES[route.replace(/\/$/, '')];
       if (policy && (req.method === 'GET' || req.method === 'HEAD')) return sendPolicyPage(policy, req, res);
       return sendJson(res, 404, { error: 'Não encontrado' });
