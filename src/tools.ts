@@ -182,6 +182,8 @@ function leafletPage(full: string, offset: number): string {
 
 const formatPercent = (value: number) => `${value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`;
 
+const studySource = (s: Study) => `*Fonte: GenSearch Me${s.url ? `, ${s.url}` : ''}. Licença CC BY-NC 4.0: cite com o crédito.*`;
+
 const studyHeading = (s: Study) =>
   `**${s.title}** (coleta de ${s.collectedAt.split('-').reverse().join('/')})\n   - Código: \`${s.id}\``;
 
@@ -195,7 +197,7 @@ function studyText(s: Study): string {
     ...s.charts.map(c => `**${c.title}**\n\n${c.bars.map(b => `- ${b.label}: ${formatPercent(b.percent)} (${b.count})`).join('\n')}\n\nBase: ${c.base}`),
     `**Limites:** ${s.limits.join(' ')} ${STUDY_NOTICE}`,
     ...(tables.has(s.id) ? ['Este estudo aceita cruzamentos por provedor, modelo e pergunta: `compare_ai_answer_study`.'] : []),
-    `*Fonte: GenSearch Me${s.url ? `, ${s.url}` : ''}*`,
+    studySource(s),
   ].join('\n\n');
 }
 
@@ -220,7 +222,7 @@ function crossOutput(s: Study, result: CrossResult, by: string, limit: number): 
       row('**Total**', result.total),
     ].join('\n'),
     `${shown.length < result.groups.length ? `Mostrando ${shown.length} de ${result.groups.length} linhas. ` : ''}${method}${small} ${STUDY_NOTICE}`,
-    `*Fonte: GenSearch Me${s.url ? `, ${s.url}` : ''}*`,
+    studySource(s),
   ].join('\n\n');
   return {
     text: body,

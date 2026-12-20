@@ -13,7 +13,7 @@ COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package.json ./
 COPY assets ./assets
-COPY docs/privacidade.md ./docs/privacidade.md
+COPY docs/privacidade.md docs/termos.md ./docs/
 RUN mkdir /data && chown node:node /data
 USER node
 EXPOSE 3000

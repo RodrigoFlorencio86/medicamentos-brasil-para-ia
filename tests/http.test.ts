@@ -85,6 +85,17 @@ describe('política de privacidade', () => {
     expect((await fetch(`${base}/privacidade`, { method: 'POST' })).status).toBe(404);
   });
 
+  it('publica os termos de uso, com link para a privacidade e a licença dos estudos', async () => {
+    const res = await fetch(`${base}/termos`);
+    expect(res.status).toBe(200);
+    const html = await res.text();
+    expect(html).toContain('<h1>Termos de uso do Saúde Brasil por GenSearch Me</h1>');
+    expect(html).toContain('href="https://mcp.gensearch.me/privacidade"');
+    expect(html).toContain('/LICENSE-ESTUDOS.md">licença deles</a>');
+    expect(html.replace(/<style>.*<\/style>/s, '')).not.toMatch(/\*\*|^#|`|\[[^\]]+\]\(/m);
+    expect(await (await fetch(`${base}/`)).json()).toMatchObject({ privacy: '/privacidade', terms: '/termos' });
+  });
+
   it('escapa HTML que apareça no texto', () => {
     expect(markdownToHtml('a <script>x</script> **b**')).toBe('<p>a &lt;script&gt;x&lt;/script&gt; <strong>b</strong></p>');
   });

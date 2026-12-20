@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { SERVER } from './config.js';
 import { datasetStatus, loadAllData, scheduleRefreshes, type DatasetKey } from './data/loader.js';
-import { privacyPage } from './privacy.js';
+import { policyPage, type PolicyDoc } from './privacy.js';
 import { RateLimiter } from './rate-limit.js';
 import { createServer } from './server.js';
 
@@ -99,20 +99,21 @@ function health() {
   return { name: SERVER.NAME, version: SERVER.VERSION, ready: DATASETS.every(k => datasetStatus(k).state === 'ready'), datasets };
 }
 
-let privacyHtml: string | undefined;
+const POLICY_ROUTES: Record<string, PolicyDoc> = { [SERVER.PRIVACY_PATH]: 'privacidade', [SERVER.TERMS_PATH]: 'termos' };
+const policyHtml: Partial<Record<PolicyDoc, string>> = {};
 
-function sendPrivacyPage(req: http.IncomingMessage, res: http.ServerResponse): void {
-  privacyHtml ??= privacyPage();
+function sendPolicyPage(doc: PolicyDoc, req: http.IncomingMessage, res: http.ServerResponse): void {
+  const html = policyHtml[doc] ??= policyPage(doc);
   res.writeHead(200, {
     'Content-Type': 'text/html; charset=utf-8',
-    'Content-Length': Buffer.byteLength(privacyHtml),
+    'Content-Length': Buffer.byteLength(html),
     // no-transform: sem ele, o Cloudflare troca o e-mail de contato por um script.
     'Cache-Control': 'public, max-age=300, no-transform',
     'Content-Security-Policy': "default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'no-referrer',
   });
-  res.end(req.method === 'HEAD' ? undefined : privacyHtml);
+  res.end(req.method === 'HEAD' ? undefined : html);
 }
 
 export function createHttpServer(limits: RateLimits = DEFAULT_LIMITS): http.Server {
@@ -127,11 +128,10 @@ export function createHttpServer(limits: RateLimits = DEFAULT_LIMITS): http.Serv
       }
       if (req.method === 'GET' && route === '/health') return sendJson(res, 200, health());
       if (req.method === 'GET' && route === '/') {
-        return sendJson(res, 200, { name: SERVER.TITLE, description: SERVER.DESCRIPTION, mcp: '/mcp', website: SERVER.WEBSITE, privacy: SERVER.PRIVACY_PATH });
+        return sendJson(res, 200, { name: SERVER.TITLE, description: SERVER.DESCRIPTION, mcp: '/mcp', website: SERVER.WEBSITE, privacy: SERVER.PRIVACY_PATH, terms: SERVER.TERMS_PATH });
       }
-      if ((req.method === 'GET' || req.method === 'HEAD') && route.replace(/\/$/, '') === SERVER.PRIVACY_PATH) {
-        return sendPrivacyPage(req, res);
-      }
+      const policy = POLICY_ROUTES[route.replace(/\/$/, '')];
+      if (policy && (req.method === 'GET' || req.method === 'HEAD')) return sendPolicyPage(policy, req, res);
       return sendJson(res, 404, { error: 'Não encontrado' });
     };
     run().catch((err: Error) => {

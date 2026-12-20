@@ -5,9 +5,9 @@
 São mais de 40 mil registros de medicamentos, 26 mil preços e 17 mil bulas do paciente e do profissional. E, só aqui, os estudos da GenSearch Me sobre o que as IAs respondem quando alguém pergunta de remédio.
 
 [![npm](https://img.shields.io/npm/v/mcp-saude-br.svg)](https://www.npmjs.com/package/mcp-saude-br)
-[![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![license](https://img.shields.io/badge/c%C3%B3digo-MIT-blue.svg)](LICENSE)
 
-Gratuito, com licença MIT e sem cadastro. Funciona no Claude e em outros clientes MCP, pelo endereço `https://mcp.gensearch.me/mcp`.
+Gratuito, com código aberto e sem cadastro. Funciona no Claude e em outros clientes MCP, pelo endereço `https://mcp.gensearch.me/mcp`.
 
 > **Importante:** o conteúdo deste servidor é informativo. Ele não é recomendação de tratamento e não substitui a consulta a um profissional de saúde.
 
@@ -248,7 +248,7 @@ npm run start:http
 
 Ou com Docker, só para a própria máquina: `docker build -t saude-brasil .` e `docker run -p 127.0.0.1:3000:3000 saude-brasil`.
 
-O MCP fica em `/mcp`, o estado das bases em `/health` e a política de privacidade em `/privacidade`. As variáveis estão em [.env.example](.env.example). O servidor registra só o nome da ferramenta, o resultado e o tempo, nunca o conteúdo da consulta. Veja a [política de privacidade](docs/privacidade.md).
+O MCP fica em `/mcp`, o estado das bases em `/health`, a política de privacidade em `/privacidade` e os termos de uso em `/termos`. As variáveis estão em [.env.example](.env.example). O servidor registra só o nome da ferramenta, o resultado e o tempo, nunca o conteúdo da consulta. Veja a [política de privacidade](docs/privacidade.md).
 
 ## Mudanças da versão 2
 
@@ -275,6 +275,12 @@ npm run build
 | `npm run build-release` | Gera a cópia semanal em `release-output/` |
 | `npm run update-snapshot` | Atualiza a cópia que vai no pacote |
 
-## Licença
+## Licença e uso
 
-Código sob licença [MIT](LICENSE). Os dados são públicos e pertencem aos órgãos de origem.
+- **Código:** aberto, sob licença [MIT](LICENSE).
+- **Estudos da GenSearch Me:** licença [Creative Commons BY-NC 4.0](LICENSE-ESTUDOS.md). Cite à vontade, com o crédito e o link. Vender os estudos ou incluí-los em um produto ou serviço pago exige autorização.
+- **Nome e logo:** não fazem parte das licenças. Veja [o que pode e o que não pode](LICENSE-ESTUDOS.md).
+- **Dados:** são públicos e pertencem aos órgãos de origem.
+- **Servidor `mcp.gensearch.me`:** gratuito, inclusive para uso dentro de empresas, conforme os [termos de uso](docs/termos.md).
+
+Quer usar os estudos ou o servidor em um produto? Escreva para rodrigo@gensearch.me.

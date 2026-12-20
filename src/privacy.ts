@@ -25,7 +25,7 @@ function table(lines: string[]): string {
   return `<table><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
 }
 
-/** Só o Markdown que docs/privacidade.md usa: títulos, parágrafos, listas e tabelas. */
+/** Só o Markdown que docs/privacidade.md e docs/termos.md usam: títulos, parágrafos, listas e tabelas. */
 export function markdownToHtml(markdown: string): string {
   return markdown.trim().split(/\r?\n\s*\r?\n/).map(block => {
     const lines = block.split(/\r?\n/);
@@ -64,10 +64,16 @@ td{border:0;padding:.2rem 0}
 td::before{content:attr(data-label);display:block;color:var(--muted);font-size:.85rem;font-weight:600}
 }`;
 
-/** Página da política, feita a partir de docs/privacidade.md. Não carrega nada de outros sites. */
-export function privacyPage(): string {
-  const markdown = fs.readFileSync(path.join(ROOT, 'docs', 'privacidade.md'), 'utf8');
-  const title = /^# (.+)$/m.exec(markdown)?.[1] ?? 'Política de privacidade';
+const DESCRIPTIONS = {
+  privacidade: `Como o conector ${SERVER.TITLE} trata os dados de quem o usa.`,
+  termos: `O que é permitido ao usar o servidor do conector ${SERVER.TITLE}.`,
+};
+export type PolicyDoc = keyof typeof DESCRIPTIONS;
+
+/** Página da política ou dos termos, feita a partir de docs/<doc>.md. Não carrega nada de outros sites. */
+export function policyPage(doc: PolicyDoc): string {
+  const markdown = fs.readFileSync(path.join(ROOT, 'docs', `${doc}.md`), 'utf8');
+  const title = /^# (.+)$/m.exec(markdown)?.[1] ?? SERVER.TITLE;
   const icon = `data:image/png;base64,${fs.readFileSync(path.join(ASSETS_DIR, 'icon-96.png')).toString('base64')}`;
   return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -75,7 +81,7 @@ export function privacyPage(): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
-<meta name="description" content="Como o conector ${escapeHtml(SERVER.TITLE)} trata os dados de quem o usa.">
+<meta name="description" content="${escapeHtml(DESCRIPTIONS[doc])}">
 <link rel="icon" href="${icon}">
 <style>${STYLE}</style>
 </head>
@@ -84,7 +90,7 @@ export function privacyPage(): string {
 <main>
 ${markdownToHtml(markdown)}
 </main>
-<footer>${escapeHtml(SERVER.TITLE)}</footer>
+<footer>${escapeHtml(SERVER.TITLE)} · <a href="${SERVER.PRIVACY_PATH}">Privacidade</a> · <a href="${SERVER.TERMS_PATH}">Termos de uso</a></footer>
 </body>
 </html>`;
 }

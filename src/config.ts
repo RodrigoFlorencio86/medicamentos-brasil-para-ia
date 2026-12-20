@@ -23,6 +23,7 @@ export const SERVER = {
   VERSION: version,
   WEBSITE: 'https://www.gensearch.me',
   PRIVACY_PATH: '/privacidade',
+  TERMS_PATH: '/termos',
   DESCRIPTION:
     'Consulta a dados públicos brasileiros de saúde: medicamentos, suplementos e produtos de cannabis da Anvisa, preços da CMED e CID-10. Inclui estudos da GenSearch Me sobre respostas de IA.',
 } as const;

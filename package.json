@@ -1,6 +1,6 @@
 {
   "name": "mcp-saude-br",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Dados públicos de saúde do Brasil para agentes de IA: medicamentos, suplementos e cannabis (Anvisa), preços CMED e CID-10. Mantido pela GenSearch Me.",
   "type": "module",
   "main": "dist/index.js",
@@ -12,7 +12,9 @@
     "assets/",
     "README.md",
     "LICENSE",
-    "docs/privacidade.md"
+    "LICENSE-ESTUDOS.md",
+    "docs/privacidade.md",
+    "docs/termos.md"
   ],
   "keywords": [
     "mcp",
@@ -30,7 +32,7 @@
     "type": "git",
     "url": "git+https://github.com/RodrigoFlorencio86/medicamentos-brasil-para-ia.git"
   },
-  "license": "MIT",
+  "license": "(MIT AND CC-BY-NC-4.0)",
   "engines": {
     "node": ">=18"
   },
