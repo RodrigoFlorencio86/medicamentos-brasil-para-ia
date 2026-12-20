@@ -36,6 +36,7 @@
   },
   "scripts": {
     "build": "tsc",
+    "prepack": "npm run build",
     "dev": "tsx src/index.ts",
     "dev:http": "tsx src/http.ts",
     "start": "node dist/index.js",

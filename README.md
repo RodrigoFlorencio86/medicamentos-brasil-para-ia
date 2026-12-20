@@ -231,7 +231,7 @@ Projeto independente, sem vínculo com a Anvisa, a CMED ou o DATASUS. Conteúdo 
 Na partida, o servidor usa a primeira origem que funcionar:
 
 1. o cache local, se tiver menos de 7 dias;
-2. a cópia semanal publicada nas releases deste repositório, se tiver menos de 10 dias;
+2. a cópia publicada nas releases deste repositório, quando houver uma com menos de 10 dias;
 3. o site de dados abertos da Anvisa;
 4. a cópia mais nova entre o cache vencido e a que vem no pacote.
 
